@@ -1,9 +1,11 @@
 # Rebuilds search.json (the index behind the 🔍 search on every explainer
-# page) nightly, on index changes, and by hand. Commits only when it changed.
+# page) hourly, on index changes, and by hand. Hourly because the explainer
+# sites live in their own repos, whose pushes can't trigger this one; a crawl
+# is ~30 s and commits only when something changed. Commits only when it changed.
 name: search index
 on:
   schedule:
-    - cron: "17 10 * * *" # 03:17 Pacific (PDT)
+    - cron: "17 * * * *" # hourly, at :17
   push:
     branches: [main]
     paths: [index.html, "*.html", scripts/build_search.py, .github/workflows/search-index.yml]
@@ -26,6 +28,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add search.json
-          git commit -m "search.json: nightly rebuild"
+          git commit -m "search.json: rebuild"
           git pull --rebase --autostash origin main
           git push origin HEAD:main
