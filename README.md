@@ -1,6 +1,6 @@
 # idvorkin-ai-tools.github.io
 
-The org front page: an index of every explainer, field map and interactive that has a live GitHub Pages site under this org.
+The org front page: a hand-picked index of the explainers, field maps and interactives on GitHub Pages under this org. Not every live Pages site is listed.
 
 Live: https://idvorkin-ai-tools.github.io/
 
