@@ -4,300 +4,297 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>idvorkin-ai-tools — explainers and field maps</title>
-<meta name="description" content="Every explainer, field map and interactive built by Igor Dvorkin's AI tools: AI safety, CS336, entropy and cross-entropy, quantum computing, Steve Yegge, Arthur Brooks, the Man in the Arena, guideways, clowns, capital gains and more." />
+<meta name="description" content="Explainers, field maps and games built by Igor Dvorkin’s AI tools, sorted by question: AI safety, how language models work, testing AI products, coding agents, a good life, how the world works, 3D printing, and things to play with." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  :root{--paper:#0e0f12;--panel:#15171c;--ink:#e6e3da;--ink-dim:#8d8a80;--line:#2a2d35;--line-soft:#1e2027;--def:#5fd3e6;--off:#f0b34a;--pink:#f08ab8}
+  :root{color-scheme:dark;--paper:#0e0f12;--panel:#15171c;--ink:#e6e3da;--ink-dim:#a09d93;--line:#2a2d35;--line-soft:#1e2027;--def:#5fd3e6;--off:#f0b34a;--pink:#f08ab8;--mark:var(--def)}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6}
-  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
   a{color:var(--def);text-decoration:none}
   a:hover{text-decoration:underline;text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+  .off{--mark:var(--off)}
+  .pink{--mark:var(--pink)}
   .bar{position:sticky;top:0;background:rgba(14,15,18,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-  .bar-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-  .brand{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--ink-dim);display:flex;align-items:center;gap:10px}
+  .bar-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim)}
+  .bar a{color:var(--ink-dim)}
+  .brand{letter-spacing:.14em;display:flex;align-items:center;gap:10px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--def);box-shadow:0 0 12px var(--def)}
-  .bar a.home{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim)}
-  @media(max-width:420px){.bar a.home{font-size:11px}.bar nav{flex-wrap:wrap;justify-content:flex-end;gap:2px 10px}}
-  .bar nav{display:flex;gap:16px}
-  @media(max-width:420px){.bar-in{padding:12px 16px}.bar nav{gap:10px;font-size:11px}.brand{letter-spacing:.08em}}
-  main{max-width:1080px;margin:0 auto;padding:56px 20px 80px}
-  h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
-  .lead{font-size:18px;color:var(--ink-dim);max-width:720px;margin:0 0 44px}
-  .lead a{color:var(--ink)}
-  section{margin:0 0 56px;scroll-margin-top:64px}
-  h2{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:baseline}
-  h2 span{font-weight:400;letter-spacing:.06em;text-transform:none}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-  .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;color:var(--ink);position:relative;transition:border-color .15s,transform .15s}
-  .card:hover{border-color:var(--def);text-decoration:none;transform:translateY(-1px)}
-  .card.off:hover{border-color:var(--off)}
-  .card.pink:hover{border-color:var(--pink)}
-  .card .t{font-weight:600;font-size:17px;line-height:1.3;margin:0 0 6px;display:block}
-  .card .d{color:var(--ink-dim);font-size:14px;line-height:1.5;display:block}
-  .card .m{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-dim);margin-top:12px;display:flex;justify-content:space-between}
-  .card .m b{font-weight:500;color:var(--def)}
-  .card.hub-box{margin:0 0 18px;padding:22px 22px 20px;border:2px solid var(--def);background:linear-gradient(135deg,rgba(95,211,230,.10),var(--panel) 60%)}
-  .card.hub-box .t{font-size:21px;color:var(--def)}
-  .card.hub-box .d{font-size:15px;color:var(--ink)}
-  .card.off .m b{color:var(--off)}
-  .card.pink .m b{color:var(--pink)}
-  h3.sub{font-size:16px;margin:22px 0 10px}h3.sub span{font-weight:400;color:var(--ink-dim);font-size:13px;margin-left:6px}
-  .sec-note{font-size:14px;color:var(--ink-dim);margin:-6px 0 16px}
-  h2 a{color:var(--ink-dim)}
-  h2 a:hover{color:var(--def)}
-  .note{font-size:13.5px;color:var(--ink-dim);border-left:2px solid var(--line);padding:6px 14px;margin:0 0 40px}
-  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;margin:0 0 28px;padding:0 0 8px;border-bottom:1px solid var(--line-soft)}
-  .tabs a{flex:0 0 auto;white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--ink-dim);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-  .tabs a span{opacity:.7;margin-left:6px}
-  .tabs a:hover{color:var(--ink);border-color:var(--ink-dim);text-decoration:none}
-  .tabs a[aria-selected="true"]{color:var(--paper);background:var(--def);border-color:var(--def)}
-  .tabs a[aria-selected="true"] span{opacity:.8}
-  @media(min-width:900px){.tabs{flex-wrap:wrap;overflow-x:visible}}
-  .tabbed section[data-tab]:not(.on){display:none}
-  .search{margin:0 0 16px}
+  main{max-width:1080px;margin:0 auto;padding:32px 20px 24px}
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+  .lead{font-size:17px;line-height:1.5;color:var(--ink-dim);max-width:640px;margin:0 0 24px}
+  .lead a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .door,#page-hits{padding:22px 0;border-top:1px solid var(--line);scroll-margin-top:46px}
+  .door{position:relative}
+  .was{position:absolute;top:0;scroll-margin-top:46px}
+  .door h2,#page-hits h2{font-size:20px;line-height:1.3;font-weight:600;margin:0 0 12px;text-wrap:balance}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;color:var(--ink);transition:border-color .15s}
+  .card:hover{border-color:var(--mark);text-decoration:none}
+  .card .t{font-weight:600;font-size:16px;line-height:1.35;display:block}
+  .card .d{color:var(--ink-dim);font-size:14.5px;line-height:1.45;margin-top:3px;display:block}
+  .card.start{border:2px solid var(--mark);background:linear-gradient(135deg,color-mix(in srgb,var(--mark) 10%,var(--panel)),var(--panel) 60%);padding:14px 16px}
+  .card.start .t{font-size:18px;color:var(--mark)}
+  .card.start .d{color:var(--ink)}
+  .card .go{display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);margin-bottom:3px}
+  summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-dim);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";color:var(--mark);font-size:16px;width:1ch}
+  details[open]>summary::before{content:"\2212"}
+  summary:hover{color:var(--ink)}
+  .door{padding-bottom:10px}
+  details[open]{padding-bottom:12px}
+  h3.sub{font-size:14.5px;font-weight:600;margin:18px 0 8px}
+  summary + h3.sub{margin-top:4px}
+  @media(min-width:800px){
+    main{padding-top:56px}
+    .lead{margin-bottom:32px}
+    .door{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0 36px}
+    .door h2{font-size:22px;position:sticky;top:68px;align-self:start;padding-top:12px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  .search{margin:0 0 24px}
   .search[hidden]{display:none}
   .search input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 40px 10px 14px}
+  .search input::placeholder{color:var(--ink-dim);opacity:1}
   .search input:focus{outline:none;border-color:var(--def)}
   .search input::-webkit-search-cancel-button{display:none}
   .search .box{position:relative}
   .search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);border:1px solid var(--line);border-radius:4px;padding:0 6px;pointer-events:none}
   .search input:focus + kbd,.search input:not(:placeholder-shown) + kbd{display:none}
-  .search .status{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);margin:8px 0 0;min-height:1em}
-  main.searching .tabs,main.searching .sec-note,main.searching h2 > span:not(.hits),main.searching h3.sub > span{display:none}
-  main.searching.tabbed section[data-tab]{display:block}
-  main.searching .nohit,main.searching.tabbed section.miss[data-tab]{display:none}
-  h2 .hits{display:none}
-  main.searching h2 .hits{display:inline}
-  footer{max-width:1080px;margin:0 auto;padding:24px 20px 48px;border-top:1px solid var(--line-soft);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim)}
+  .search .status{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);margin:8px 0 0}
+  .search .status:empty{display:none}
+  .searching .nohit,.searching summary{display:none}
+  .searching details:not(.nohit){padding-top:10px}
+  #page-hits ul{list-style:none;margin:0;padding:0}
+  #page-hits li{padding:8px 0;border-top:1px solid var(--line-soft);overflow-wrap:anywhere}
+  #page-hits li span{display:block;font-size:13.5px;line-height:1.4;color:var(--ink-dim)}
+  footer{max-width:1080px;margin:0 auto;padding:20px 20px 72px;border-top:1px solid var(--line);font-size:13px;line-height:2;color:var(--ink-dim)}
   footer a{color:var(--ink-dim);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
 <header class="bar"><div class="bar-in">
   <div class="brand"><span class="dot"></span>IDVORKIN-AI-TOOLS</div>
-  <nav><a class="home" href="safety.html">front door</a><a class="home" href="kinds.html">kinds of explainer</a><a class="home" href="strategies.html">strategies</a><a class="home" href="https://idvork.in" target="_blank" rel="noopener">idvork.in ↗</a></nav>
+  <a href="https://idvork.in" target="_blank" rel="noopener">idvork.in ↗</a>
 </div></header>
 <main>
   <h1>Explainers, field maps, and a few toys</h1>
-  <p class="lead">Everything with a live page in this org, in one place. Field maps take a course, an author or a subject and lay it out page by page with the sources pinned; explainers take one question and answer it properly. Built by <a href="https://idvork.in" target="_blank" rel="noopener">Igor Dvorkin</a>'s AI tools, reviewed by Igor. Cards say when each site was last touched. There are a few different <a href="kinds.html">kinds of explainer</a> here; that page says what each kind is for and shows an example we think is good, and the <a href="strategies.html">production strategies</a> page pulls out the craft moves so they can be mixed with any kind.</p>
+  <p class="lead">Pick the question you have. Each one shows where to start; open it for the rest. Built by <a href="https://idvork.in" target="_blank" rel="noopener">Igor Dvorkin</a>’s AI tools, reviewed by Igor.</p>
 
   <div class="search" role="search" hidden>
-    <div class="box"><input type="search" id="q" placeholder="Search every map and page" aria-label="Search the maps by title and description" autocomplete="off" spellcheck="false" /><kbd>/</kbd></div>
+    <div class="box"><input type="search" id="q" placeholder="Search every site and page" aria-label="Search every site and page" autocomplete="off" spellcheck="false" /><kbd>/</kbd></div>
     <p class="status" id="q-status" aria-live="polite"></p>
   </div>
 
-  <nav class="tabs" aria-label="Groups">
-    <a href="#safety" id="tab-safety">Safety and alignment<span>15 maps + bridges</span></a>
-    <a href="#ai" id="tab-ai">LLMs: how they are built and judged<span>4 pages</span></a>
-    <a href="#learning" id="tab-learning">Courses and learning<span>3 maps</span></a>
-    <a href="#people" id="tab-people">People, mapped<span>5 maps</span></a>
-    <a href="#world" id="tab-world">The world, explained<span>8 pages</span></a>
-    <a href="#viz" id="tab-viz">Cool Visualizations<span>2 pages</span></a>
-    <a href="#tools" id="tab-tools">Tooling and engineering notes<span>4 pages</span></a>
-    <a href="#toys" id="tab-toys">Trips, toys and samples<span>4 pages</span></a>
-  </nav>
-
-  <section id="safety" data-tab>
-    <h2><a href="safety.html">Safety and alignment &rarr;</a> <span>15 maps + bridges</span></h2>
-    <a class="card hub-box" href="safety.html"><span class="t">Start at the Front Door &rarr;</span><span class="d">Fourteen maps that link into each other. The Front Door says what question each one answers, which order to read them in, and how they connect, starting with the capability-versus-alignment bridge.</span></a>
-    <div class="grid">
-      <a class="card" href="bridge-capability-alignment.html"><span class="t">Capability versus Alignment &mdash; Start Here</span><span class="d">The first question a reader brings: isn&#39;t a smarter model a safer one? What capability, alignment and propensity mean, with an example of each, then the alignment tax, the two kinds of eval, and safety-washing, with links into the maps.</span><span class="m"><b>BRIDGE</b><span>2026-11</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/ai-safety-field-map/"><span class="t">AI Safety — A Field Map</span><span class="d">A technical explainer for engineers entering alignment, interpretability, evals and governance: what the subfields are, who works on what, where to start.</span><span class="m"><b>FIELD MAP</b><span>2026-07</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/"><span class="t">BlueDot&#39;s Technical AI Safety Course</span><span class="d">BlueDot Impact's course: six units, twenty-seven chapters, every reading linked back, every exercise written out. Original explanations, not a copy of the course.</span><span class="m"><b>FIELD MAP</b><span>2026-09</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/"><span class="t">Agentic Privacy, Mapped &mdash; A Contextual Angle</span><span class="d">The 116-page CAPS workshop report on privacy and security for AI agents: contextual integrity applied to agents, the three properties that break least privilege, and all 51 open problems across policy engines, identity, data, models, users, evaluation, multi-agent systems and governance. One area per page, every problem indexed and cited to its page in the PDF, plus a ten-minute read and a page for builders.</span><span class="m"><b>FIELD MAP</b><span>2026-10</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/cimemories-field-map/"><span class="t">CIMemories, Mapped — Privacy of Persistent LLM Memory</span><span class="d">A benchmark for whether an assistant with a long memory of you tells the right things to the right recipient, in nine parts: contextual integrity, why memory makes it hard, how the synthetic profiles and persona labels are built, Violation@n versus completeness, the 0.1% → 25.1% accumulation curve, eight frontier models side by side, why privacy prompts just turn the volume down, the limits, and takeaways for builders. Plus a glossary and a ten-minute read. Every number cited to its table or figure.</span><span class="m"><b>FIELD MAP</b><span>2026-10</span></span></a>
-    </div>
-    <h3 class="sub">Constitutions and model specs <span>4 maps + a comparison</span></h3>
-    <p class="sec-note">How each lab writes down what its model should do, and who gets to give it orders.</p>
-    <div class="grid">
-      <a class="card" href="https://idvorkin-ai-tools.github.io/constitutional-ai-field-map/"><span class="t">Constitutional AI, Mapped &mdash; the 2022 Paper and Claude&#39;s 2026 Constitution</span><span class="d">Anthropic&#39;s Constitutional AI paper section by section (critique and revision, RL from AI feedback, chain-of-thought labels and the 40&ndash;60% clamp, results against RLHF, harmless versus evasive), a bridge from its sixteen principles through the 58-principle 2023 list to the 2026 long-form constitution, then that constitution chapter by chapter: the four ranked core values, reasoning over rules, principals and helpfulness, honesty, weighing harm, the seven hard constraints, corrigibility and Claude&#39;s nature. Inline diagrams, a ten-minute read, a builders&#39; guide and a glossary; numbers cited to the paper&#39;s sections and the constitution&#39;s anchors.</span><span class="m"><b>FIELD MAP</b><span>2026-10</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/claude-constitution-field-map/"><span class="t">Claude&#39;s 2026 Constitution, from Least to Most Understanding</span><span class="d">A six-level ladder through the 29,000-word document: what it is and why it explains instead of commanding, the four ranked values and how the order resolves conflicts, helpfulness and the principal hierarchy, honesty and weighing harm, the seven hard constraints and corrigibility, then Claude&#39;s nature and the tensions the document admits. Most parts say what got fleshed out since the 2023 list of 58 principles, and why. Six explorables: a priority resolver, an operator/user switchboard, honesty dials, filter-then-weigh, a corrigibility dial and a 2023&rarr;2026 change map.</span><span class="m"><b>FIELD MAP</b><span>2026-10</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/model-spec-field-map/"><span class="t">OpenAI&#39;s Model Spec, Mapped &mdash; and the Delta with Claude&#39;s Constitution</span><span class="d">The 2026-10-29 Model Spec in fourteen parts: five values, the Root &gt; System &gt; Developer &gt; User &gt; Guideline authority ladder, red lines, corrigibility, honesty, memory and teen safety. Then a section-by-section comparison with Claude&#39;s 2026 constitution.</span><span class="m"><b>FIELD MAP</b><span>2026-11</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/model-spec-field-map/delta.html"><span class="t">GPT vs Claude &mdash; the Model Spec and the Constitution Compared</span><span class="d">OpenAI&#39;s Model Spec and Claude&#39;s 2026 constitution side by side, topic by topic, each row marked same, different or only one: how conflicts get settled, who gives orders, bright lines, honesty, oversight and the model&#39;s own nature. Plus what Meta publishes: a promised spec, not out yet.</span><span class="m"><b>COMPARE</b><span>2026-11</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/instruction-hierarchy-field-map/"><span class="t">Instruction Hierarchy, Mapped &mdash; Who Gets to Give a Model Orders</span><span class="d">The papers on ranking a model&#39;s instructions by source: Wallace et al. 2024 (system &gt; user &gt; tool, trained on synthetic conflicts), Instructional Segment Embedding (rank as a per-token embedding), VerIH (reasoning about precedence with verifiable rewards) and ManyIH (up to 12 tiers set at run time, best model 42.7%), plus StruQ/SecAlign and the Model Spec chain of command. A comparison page and three bridges into the contextual-integrity, constitution and CIMemories maps; inline diagrams, every number checked against the PDFs.</span><span class="m"><b>FIELD MAP</b><span>2026-10</span></span></a>
-    </div>
-    <h3 class="sub">Evaluations and red teaming <span>4 maps + a comparison</span></h3>
-    <p class="sec-note">How to measure whether a model can be pushed into harm, how people go about testing it, and when to trust the model doing the grading.</p>
-    <div class="grid">
-      <a class="card" href="https://idvorkin-ai-tools.github.io/harmbench-field-map/"><span class="t">HarmBench, Mapped</span><span class="d">The standard automated red-teaming benchmark, laid out so you can browse it by harm: a page for each of the seven categories, the four behavior types and their three grading paths, eighteen attack methods with a deep link per method, and what the ASR number hides. All 510 behavior IDs are permalinked and line-linked to the source CSV. Counts parsed from the shipped CSVs; four paper/repo discrepancies found and shown.</span><span class="m"><b>FIELD MAP</b><span>2026-09</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/red-teaming-ramp-up/"><span class="t">Red Teaming Models — A Ramp-Up Map</span><span class="d">A self-contained guide for security professionals moving into adversarial AI testing: threat models, attack families, evals, and how the field is organised.</span><span class="m"><b>FIELD MAP</b><span>2026-06</span></span></a>
-      <a class="card" href="bridge-preparedness-reports.html"><span class="t">Preparedness Reports Compared &mdash; Meta, OpenAI, Anthropic, DeepMind, xAI</span><span class="d">Not a constitution: the per-model reports where each lab measures dangerous capabilities against its framework&#39;s thresholds and decides on safeguards. Five labs side by side (risk areas, threshold style, verdicts before and after safeguards, outside evaluators, what is withheld, cadence), plus which named evals they share. Checked against the primary documents, 2026-11-21.</span><span class="m"><b>COMPARE</b><span>2026-11</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/llm-judges-field-map/"><span class="t">LLM Judges, Mapped &mdash; Judging and Grading, a Mini-Course</span><span class="d">Nine units and a maths appendix on whether to believe an LLM judge: the written policy, scoring versus pairwise versus reference grading, inter-judge agreement (percent agreement, Cohen&#39;s and Fleiss&#39; kappa, Krippendorff&#39;s alpha), the confusion matrix, Youden&#39;s J and ROC, position, verbosity, self-preference, halo and Goodhart failures, validating a judge, and when not to trust one. A site-wide menu retells every example as job interviews, performance reviews, wine judging, medicine or umpires, on the same numbers; lots of inline diagrams.</span><span class="m"><b>FIELD MAP</b><span>2026-11</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/flourishing-field-map/"><span class="t">AI for Flourishing, Mapped &mdash; Does AI Leave People Better Off?</span><span class="d">Twelve parts from primary sources: what researchers mean by flourishing, then the benchmarks that test whether models help people thrive and not only avoid harm (a two-part HumaneBench deep dive, ImpactBench, the Flourishing AI Benchmark, health and sycophancy evals), the trials and studies of real users, how labs train for it, the research labs doing this work, and how to design a flourishing eval yourself.</span></a>
-    </div>
-    <h3 class="sub">Interpretability <span>1 map + a bridge</span></h3>
-    <p class="sec-note">Reading what a model represents inside, rather than only what it says.</p>
-    <div class="grid">
-      <a class="card" href="https://idvorkin-ai-tools.github.io/structural-risk-field-map/"><span class="t">Structural Risk, Mapped</span><span class="d">What AI does to the world around it even when nobody misuses it and nothing malfunctions. Twelve pages: gradual disempowerment and its critics, concentration of power, race dynamics, then the levers: compute governance, export controls, compute thresholds, safety frameworks and the EU code, liability and international coordination.</span><span class="m"><b>FIELD MAP</b><span>2026-11</span></span></a>
-      <a class="card" href="bridge-ablations.html"><span class="t">Ablations, and the Refusal Direction &mdash; What &ldquo;Uncensored&rdquo; Models Remove</span><span class="d">What an ablation is in ML research, how interpretability switches off neurons, heads and directions, the finding (Arditi et al. 2024) that refusal in chat models sits largely in one direction, an abliterated open model as a real example, and what it says about shallow safety training, open weights and tamper-resistant safeguards.</span><span class="m"><b>BRIDGE</b><span>2026-11</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/misalignment-field-map/"><span class="t">Misalignment, Mapped &mdash; Do Models Pursue Goals We Did Not Mean?</span><span class="d">The evidence in fifteen parts, from primary sources 2019 to 2026: reward hacking, Sleeper Agents, alignment faking, in-context scheming, blackmail and shutdown resistance, sandbagging and emergent misalignment. Then how labs test for it (evaluation awareness, anti-scheming training, chain-of-thought monitoring, probes and audits, control), the sceptics&#39; case, and what the 2026 lab and evaluator reports say. Every finding is tagged built in, prompted, unprompted or in the wild.</span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/pain-axis-field-map/"><span class="t">The Pain Axis, Mapped &mdash; Do LLMs Represent Harm to Themselves?</span><span class="d">Tagliabue, Dung and Berg 2026 in ten parts: a pain dataset with eight kinds of near-miss controls, a linear &ldquo;pain&rdquo; direction pulled from 25 open models, the self-versus-other test, steering from discomfort to worthlessness, and the button task where steered models delete photos or weights in 50&ndash;94% of trials. What the paper does and does not claim, its own repo&#39;s corrections (94% &rarr; 71%), and a glossary.</span><span class="m"><b>FIELD MAP</b><span>2026-10</span></span></a>
+  <section class="door" id="safety"><span class="was" id="tab-safety"></span>
+    <h2>Is AI safe, and who decides how it behaves?</h2>
+    <div class="in">
+      <a class="card start" href="safety.html"><span class="go">Start here</span><span class="t">The Front Door</span><span class="d">Says which question each AI safety map answers, and what order to read them in.</span></a>
+      <details>
+        <summary>More</summary>
+        <h3 class="sub">The field</h3>
+        <div class="grid">
+          <a class="card" href="bridge-capability-alignment.html"><span class="t">Capability versus alignment</span><span class="d">Isn’t a smarter model a safer one? Why those are two different things, with examples.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/ai-safety-field-map/"><span class="t">AI Safety, a field map</span><span class="d">The parts of the field, who works on what, and where an engineer can start.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/"><span class="t">BlueDot’s Technical AI Safety course</span><span class="d">The whole course explained chapter by chapter, with every reading and exercise.</span></a>
+        </div>
+        <h3 class="sub">The rules labs write for their models</h3>
+        <div class="grid">
+          <a class="card" href="https://idvorkin-ai-tools.github.io/claude-constitution-field-map/"><span class="t">Claude’s 2026 constitution</span><span class="d">The document that says how Claude should behave, from the simple version to the hard parts.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/constitutional-ai-field-map/"><span class="t">Constitutional AI</span><span class="d">The 2022 paper that trained a model from written principles, and how those principles grew.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/model-spec-field-map/"><span class="t">OpenAI’s Model Spec</span><span class="d">How ChatGPT is meant to behave, with a topic-by-topic comparison to Claude’s constitution.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/instruction-hierarchy-field-map/"><span class="t">Instruction hierarchy</span><span class="d">Whose orders a model should follow when the system, the user and a web page disagree.</span></a>
+        </div>
+        <h3 class="sub">Testing models for harm</h3>
+        <div class="grid">
+          <a class="card" href="https://idvorkin-ai-tools.github.io/red-teaming-ramp-up/"><span class="t">Red teaming models</span><span class="d">A guide for security people moving into attacking and testing AI models.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/harmbench-field-map/"><span class="t">HarmBench</span><span class="d">A standard test of whether attacks can push a model into harm, and what its score hides.</span></a>
+          <a class="card" href="bridge-preparedness-reports.html"><span class="t">Preparedness reports compared</span><span class="d">How five labs measure dangerous abilities before a release, side by side.</span></a>
+        </div>
+        <h3 class="sub">What could go wrong</h3>
+        <div class="grid">
+          <a class="card" href="https://idvorkin-ai-tools.github.io/misalignment-field-map/"><span class="t">Misalignment</span><span class="d">The evidence on whether models pursue goals we did not mean, and what the sceptics say.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/structural-risk-field-map/"><span class="t">Structural risk</span><span class="d">How AI could shift power and set off races between labs and countries, even when nobody misuses it.</span></a>
+          <a class="card" href="bridge-ablations.html"><span class="t">Ablations and “uncensored” models</span><span class="d">How people remove a model’s habit of refusing, and what that says about safety training.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/pain-axis-field-map/"><span class="t">The pain axis</span><span class="d">One paper’s test of whether language models represent harm to themselves.</span></a>
+        </div>
+        <h3 class="sub">Privacy</h3>
+        <div class="grid">
+          <a class="card" href="https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/"><span class="t">Agentic privacy</span><span class="d">What an AI agent may do with what it knows about you, and the problems still open.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/cimemories-field-map/"><span class="t">CIMemories</span><span class="d">A test of whether an assistant that remembers you tells the right things to the right people.</span></a>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="ai" data-tab>
-    <h2>LLMs: how they are built and judged <span>4 pages</span></h2>
-    <div class="grid">
-      <a class="card" href="https://idvorkin-ai-tools.github.io/llm-judges-field-map/"><span class="t">LLM Judges, Mapped &mdash; Judging and Grading, a Mini-Course</span><span class="d">Nine units and a maths appendix on whether to believe an LLM judge: the written policy, scoring versus pairwise versus reference grading, inter-judge agreement (percent agreement, Cohen&#39;s and Fleiss&#39; kappa, Krippendorff&#39;s alpha), the confusion matrix, Youden&#39;s J and ROC, position, verbosity, self-preference, halo and Goodhart failures, validating a judge, and when not to trust one. A site-wide menu retells every example as job interviews, performance reviews, wine judging, medicine or umpires, on the same numbers; lots of inline diagrams.</span><span class="m"><b>FIELD MAP</b><span>2026-11</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/cs336-field-map/"><span class="t">CS336, Mapped — Language Modeling from Scratch</span><span class="d">Stanford's Spring 2025 course: seventeen lectures, each with a deep dive linked into the video by timestamp, a cleaned transcript, the slides and assignment, and verified supporting materials.</span><span class="m"><b>FIELD MAP</b><span>2026-09</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/build-gpt-field-map/"><span class="t">Let's build GPT, Mapped</span><span class="d">Karpathy's two-hour lecture as eight explainer parts linked into the video by timestamp, the code annotated line by line, a cleaned transcript, and his four exercises expanded.</span><span class="m"><b>FIELD MAP</b><span>2026-09</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/micrograd-field-map/"><span class="t">micrograd, Mapped</span><span class="d">Karpathy's first Zero-to-Hero lecture, backprop from scratch, as eight explainer parts linked into the video by timestamp, the notebook code annotated, a cleaned transcript, and the exercise.</span><span class="m"><b>FIELD MAP</b><span>2026-09</span></span></a>
+  <section class="door" id="ai"><span class="was" id="tab-ai"></span>
+    <h2>How do language models work?</h2>
+    <div class="in">
+      <a class="card start" href="https://idvorkin-ai-tools.github.io/micrograd-field-map/"><span class="go">Start here</span><span class="t">micrograd, a tiny neural network</span><span class="d">Karpathy’s first lecture: build the learning step of a neural network from nothing.</span></a>
+      <details>
+        <summary>More</summary>
+        <div class="grid">
+          <a class="card" href="https://idvorkin-ai-tools.github.io/build-gpt-field-map/"><span class="t">Let’s build GPT</span><span class="d">The next lecture to take: Karpathy writes a small GPT, explained line by line.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/3b1b-entropy-field-map/"><span class="t">Entropy</span><span class="d">3Blue1Brown on surprise and compression, ending at the score every language model is trained on.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/cs336-field-map/"><span class="t">CS336: language modeling from scratch</span><span class="d">Stanford’s full course, seventeen lectures deep, for when you want all of it.</span></a>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="learning" data-tab>
-    <h2>Courses and learning <span>3 maps</span></h2>
-    <p class="sec-note">Course-style maps on subjects other than LLMs.</p>
-    <div class="grid">
-      <a class="card" href="https://idvorkin-ai-tools.github.io/quantum-computing-field-map/"><span class="t">Quantum Computing, Mapped</span><span class="d">Nine parts for engineers: classical computation as the baseline, qubits and gates as linear algebra, what Shor, Grover and quantum simulation actually buy, why error correction is the whole game (with a physical-per-logical-qubit calculator), who is building the machines, and the state of play in November 2026, with a table of what each &quot;logical qubit&quot; announcement really showed. Every current-state claim sourced; company claims labelled.</span><span class="m"><b>FIELD MAP</b><span>2026-11</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/compassion-emptiness-field-map/"><span class="t">Compassion and Emptiness, Mapped</span><span class="d">Bhikkhu Anālayo&#39;s book on the boundless states and emptiness meditation, one page per chapter: what it teaches, how to practise it, diagrams, and a plain line for every paragraph.</span><span class="m"><b>FIELD MAP</b><span>2026-12</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/3b1b-entropy-field-map/"><span class="t">Entropy, Mapped — 3Blue1Brown on Compression</span><span class="d">Grant Sanderson&#39;s <i>Compression is Intelligence</i> series in twenty pages: surprise, prefix codes, entropy, cross-entropy and KL divergence, ending at the loss function every language model is trained on. Wordle and Hamming codes included, every claim timestamped into the video.</span><span class="m"><b>FIELD MAP</b><span>2026-09</span></span></a>
+  <section class="door" id="evals">
+    <h2>How do I tell if my AI product is any good?</h2>
+    <div class="in">
+      <a class="card start" href="https://idvorkin-ai-tools.github.io/llm-judges-field-map/"><span class="go">Start here</span><span class="t">LLM judges</span><span class="d">A short course on using one model to grade another, and when to believe the grade.</span></a>
+      <details>
+        <summary>More</summary>
+        <div class="grid">
+          <a class="card" href="https://idvorkin-ai-tools.github.io/hamel-evals-field-map/"><span class="t">Hamel Husain on evals</span><span class="d">Look up what he says about testing AI products, linked to the moment in each video.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/chroma-key-explainer/"><span class="t">Chroma-key hill-climbing</span><span class="d">A small worked example: score image cutouts, then improve the score step by step.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/airpods-mic-explainer/"><span class="t">When AirPods eat your words</span><span class="d">A bug hunt with the real audio: how a Bluetooth microphone ruined speech recognition.</span></a>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="people" data-tab>
-    <h2>People, mapped <span>5 maps</span></h2>
-    <div class="grid">
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/hamel-evals-field-map/"><span class="t">Hamel Husain, Mapped — Evals and Building LLM Products</span><span class="d">The ideas on his YouTube channel, from talks, course lessons, interviews and Shorts: 1,139 distinct points merged across videos, in twelve themes from error analysis and LLM judges to RAG, agents, fine-tuning and the org around evals. Each theme opens with an explainer, and every idea links to every moment it came up, newest first, with a timeline by month first said.</span><span class="m"><b>FIELD MAP</b><span>2026-12</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/thorsten-ball-field-map/"><span class="t">Thorsten Ball, Mapped — Joy, Curiosity and Coding Agents</span><span class="d">The Amp co-founder&#39;s public work: the Register Spill newsletter and its Joy &amp; Curiosity issues, the craft essays, How to Build an Agent, his agentic-coding writing, all 18 Raising an Agent episodes with timestamps, the Monkey interpreter and compiler books, and how he works. Ten pages, quotes checked against the source.</span><span class="m"><b>FIELD MAP</b><span>2026-11</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/kun-field-map/"><span class="t">Kun Chen, Mapped — Agent Tooling from First Principles</span><span class="d">The former L8 engineer&#39;s open-source shelf for working with coding agents: the ten AXI principles and his self-reported benchmark, the AXI CLIs, Lavish for reviewing HTML, the no-mistakes push gate, treehouse worktrees, backpass memory, gnhf and firstmate, the side builds, and the patterns across his repos. Eleven pages, quotes checked against the source.</span><span class="m"><b>FIELD MAP</b><span>2026-11</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/yegge-field-map/"><span class="t">Stevey, Mapped — A Field Map of Steve Yegge</span><span class="d">From the Google Platforms Rant and the Kingdom of Nouns to Cheating Is All You Need and the Flat Curve Society. One page per essay, the source pinned at the top, the best lines quoted.</span><span class="m"><b>FIELD MAP</b><span>2026-07</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/arthur-brooks-field-map/"><span class="t">Arthur Brooks, Mapped — The Science of Happiness</span><span class="d">From the phone-addiction protocol and the three macronutrients of happiness to From Strength to Strength, Build the Life You Want, and the reverse bucket list. One page per idea.</span><span class="m"><b>FIELD MAP</b><span>2026-07</span></span></a>
+  <section class="door" id="agents"><span class="was" id="people"></span><span class="was" id="tab-people"></span><span class="was" id="tools"></span><span class="was" id="tab-tools"></span>
+    <h2>How do people build with coding agents?</h2>
+    <div class="in">
+      <a class="card start" href="https://idvorkin-ai-tools.github.io/thorsten-ball-field-map/"><span class="go">Start here</span><span class="t">Thorsten Ball</span><span class="d">How a coding agent is built and what working with one is like, from an Amp co-founder.</span></a>
+      <details>
+        <summary>More</summary>
+        <div class="grid">
+          <a class="card" href="https://idvorkin-ai-tools.github.io/kun-field-map/"><span class="t">Kun Chen</span><span class="d">Open-source tools made for agents first, and the ideas they share.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/yegge-field-map/"><span class="t">Steve Yegge</span><span class="d">His essays one page each, from the Google Platforms Rant to coding with agents.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/dolt-explainer/"><span class="t">Beads and Git sync</span><span class="d">Why a task list for agents needs its own database beside the code.</span></a>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="world" data-tab>
-    <h2>The world, explained <span>8 pages</span></h2>
-    <div class="grid">
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/happiness-field-map/"><span class="t">Trying to Measure Happiness</span><span class="d">Four kinds of happiness (in the moment, the verdict on your life, meaning, emotional health) and the instruments for each: experience sampling and day reconstruction, the Cantril ladder and SWLS, Ryff, the MLQ, Keyes&#39;s continuum and the WHO-5. Why one number fails, Kahneman&#39;s two selves and the income dispute, a comparison table, a stack picked by how often you review, and a self-check that keeps your answers in your browser.</span><span class="m"><b>FIELD MAP</b><span>2026-12</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/hierarchy-of-money-field-map/"><span class="t">The Hierarchy of Money, Mapped</span><span class="d">Gregory Gundersen&#39;s village parable, turned into explainers. We start with the illustrated story — his wording, our animals — and grow a page for each idea: stones, bank money, reserves, reserve currency, fiat.</span><span class="m"><b>FIELD MAP</b><span>2026-09</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/man-in-the-arena/"><span class="t">The Man in the Arena, Mapped</span><span class="d">Roosevelt&#39;s Sorbonne speech of 1910, put back around its most-quoted paragraph: a clause-by-clause close reading, the whole address, the afterlife from Nixon to Bren&eacute; Brown, the critiques, and the full text. Every quotation checked against the 1910 printing; the Mandela story checked and found wanting.</span><span class="m"><b>FIELD MAP</b><span>2026-09</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/guideway-field-map/"><span class="t">Rails, Ropes &amp; Rack — A Fixed-Guideway Field Map</span><span class="d">Everything that runs on a cable, a rail, or a rack: gondolas, funiculars, cable cars, high-speed rail and maglev. How each works, how to spot it, where to ride the famous ones.</span><span class="m"><b>FIELD MAP</b><span>2026-07</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/clowns-explainer/"><span class="t">Why We Invented Clowns</span><span class="d">Almost every human culture invented a clown. The licensed pressure valve, the near-universal lineage (jester, commedia, circus, sacred clown, trickster), the hospital-clown evidence, and the shadow.</span><span class="m"><b>EXPLAINER</b><span>2026-07</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/cap-gains-explainer/"><span class="t">Sell now or sell later — the capital-gains timing question</span><span class="d">What an extra capital-gains realization costs during a working year versus a no-wage year. Washington State, 2026 federal, sources cited, unit tested.</span><span class="m"><b>EXPLAINER</b><span>2026-08</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/filament-field-map/"><span class="t">3D Printing Filaments, Explained</span><span class="d">Which plastic to use for a figure, a hook, a bendy thing or a hot car, and how to set each one up on a Bambu Lab P2S. A picker, a comparison table, a short page per filament, and where the sources disagree.</span><span class="m"><b>EXPLAINER</b><span>2026-12</span></span></a>
-      <a class="card off" href="https://idvorkin-ai-tools.github.io/3d-printing-field-map/"><span class="t">3D Printing, Explained</span><span class="d">From a file to a finished print on a Bambu Lab P2S. Which way up, supports, layers, first layers, a drawing of each failure with its fix, colors and waste, making your own models, and care and safety.</span><span class="m"><b>EXPLAINER</b><span>2026-12</span></span></a>
+  <section class="door off" id="life">
+    <h2>What makes a good life?</h2>
+    <div class="in">
+      <a class="card off start" href="https://idvorkin-ai-tools.github.io/happiness-field-map/"><span class="go">Start here</span><span class="t">Trying to measure happiness</span><span class="d">Four kinds of happiness, how each is measured, and a self-check that stays in your browser.</span></a>
+      <details>
+        <summary>More</summary>
+        <div class="grid">
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/arthur-brooks-field-map/"><span class="t">Arthur Brooks</span><span class="d">The science of getting happier, one page per idea.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/compassion-emptiness-field-map/"><span class="t">Compassion and emptiness</span><span class="d">Bhikkhu Anālayo’s meditation book, chapter by chapter, with how to practise it.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/man-in-the-arena/"><span class="t">The Man in the Arena</span><span class="d">Roosevelt’s famous paragraph put back inside the speech it came from.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/flourishing-field-map/"><span class="t">AI for flourishing</span><span class="d">Does using AI leave people better off? The tests and studies so far.</span></a>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="viz" data-tab>
-    <h2>Cool Visualizations <span>2 pages</span></h2>
-    <div class="grid">
-      <a class="card" href="https://idvorkin-ai-tools.github.io/robert-moses-atlas/"><span class="t">Robert Moses Atlas — The Power Broker&#39;s New York</span><span class="d">Forty-four years of appointed power on a map of New York: scrub from 1924 to 1968 and watch the parkways, bridges, beaches and expressways appear, along with the offices he stacked and the neighborhoods it cost. Six chapters, every card sourced.</span><span class="m"><b>ATLAS</b><span>2026-09</span></span></a>
-      <a class="card" href="https://idvork.in/staying-afloat"><span class="t">Staying Afloat &mdash; Stress as Water</span><span class="d">A blog post with a game you play: stress is the water, balloons (sleep, friends, family, moving) lift you and weights (pain, a deadline, anger, debt) pull you under. Add balloons and weights, pump, cut strings, and slide your stress tolerance to see when you sink.</span><span class="m"><b>GAME</b><span>2026-11</span></span></a>
+  <section class="door off" id="world"><span class="was" id="learning"></span><span class="was" id="tab-learning"></span><span class="was" id="tab-world"></span>
+    <h2>How does this part of the world work?</h2>
+    <div class="in">
+      <a class="card off start" href="https://idvorkin-ai-tools.github.io/robert-moses-atlas/"><span class="go">Start here</span><span class="t">Robert Moses atlas</span><span class="d">Drag through 44 years and watch one man’s roads and bridges change New York.</span></a>
+      <details>
+        <summary>More</summary>
+        <div class="grid">
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/hierarchy-of-money-field-map/"><span class="t">The hierarchy of money</span><span class="d">A village story that explains bank money, reserves and fiat.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/guideway-field-map/"><span class="t">Rails, ropes and rack</span><span class="d">How gondolas, funiculars, cable cars and fast trains work, and where to ride them.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/quantum-computing-field-map/"><span class="t">Quantum computing</span><span class="d">What these machines could do, why errors are the hard part, and who is building them.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/clowns-explainer/"><span class="t">Why we invented clowns</span><span class="d">Almost every culture has a clown; where they came from and what they are for.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/"><span class="t">Scandinavia 2026</span><span class="d">A family trip guide to five countries, with essays on their history, crafts and shows.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/sw-job-title-family-tree-explainer/"><span class="t">Where did your job title come from?</span><span class="d">A family tree of 104 software job titles you can fold and trace back to the 1940s.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/cap-gains-explainer/"><span class="t">Sell now or sell later</span><span class="d">A calculator for US capital-gains tax: a working year against a year with no wages.</span></a>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="tools" data-tab>
-    <h2>Tooling and engineering notes <span>4 pages</span></h2>
-    <div class="grid">
-      <a class="card" href="https://idvorkin-ai-tools.github.io/sw-job-title-family-tree-explainer/"><span class="t">Where Did Your Job Title Come From?</span><span class="d">Ian Miell&#39;s family tree of 104 software job titles, 1940s to now, made interactive: seven families as lanes on a timeline, fold the ones you don&#39;t care about, tap any title to trace its lineage back to the human computer. Works on a phone; the view lives in the URL.</span><span class="m"><b>EXPLAINER</b><span>2026-11</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/dolt-explainer/"><span class="t">Beads + Git sync — why task state needs Dolt</span><span class="d">How a task database (refs/dolt/data) and a code repo (refs/heads/main) share one fork, and why the blog's fork-and-PR workflow doesn't and shouldn't apply to task state.</span><span class="m"><b>EXPLAINER</b><span>2026-04</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/chroma-key-explainer/"><span class="t">Chroma-key hill-climbing</span><span class="d">Getting clean transparent backgrounds out of generated illustrations by treating the chroma key as an eval: alpha-mask scoring, then climb.</span><span class="m"><b>EXPLAINER</b><span>2026-04</span></span></a>
-      <a class="card" href="https://idvorkin-ai-tools.github.io/airpods-mic-explainer/"><span class="t">When AirPods Eat Your Words</span><span class="d">A real speech-recognition debugging case study: how a Bluetooth AirPods microphone destroyed on-device ASR, shown with the actual audio evidence.</span><span class="m"><b>EXPLAINER</b><span>2026-07</span></span></a>
+  <section class="door off" id="making">
+    <h2>Making things at home</h2>
+    <div class="in">
+      <a class="card off start" href="https://idvorkin-ai-tools.github.io/3d-printing-field-map/"><span class="go">Start here</span><span class="t">3D printing</span><span class="d">From a file to a finished print, with a drawing of each failure and its fix.</span></a>
+      <details open>
+        <summary>More</summary>
+        <div class="grid">
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/filament-field-map/"><span class="t">3D printing filaments</span><span class="d">Which plastic to use for a figure, a hook, a bendy thing or a hot car.</span></a>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="toys" data-tab>
-    <h2>Trips, toys and samples <span>4 pages</span></h2>
-    <div class="grid">
-      <a class="card pink" href="https://idvorkin-ai-tools.github.io/gutter-model-playground/"><span class="t">Gutter Model Playground — Nine Models, One Scene</span><span class="d">The same fixed scene — Larry and Igor in the Den — drawn by nine image models. Gutter&#39;s real Gemini 3 Pro pipeline is the house baseline; eight others run via OpenRouter. Real per-image cost, latency, and a canon check: one red claw, the beard, TECHNOLOGIST spelled right, mismatched Crocs.</span><span class="m"><b>PLAYGROUND</b><span>2026-09</span></span></a>
-      <a class="card pink" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/"><span class="t">Scandinavian Whirlwind 2026 — Trip Map</span><span class="d">A city-by-city guide for the Dvorkins' June–July 2026 tour: Iceland, Denmark, Sweden, Norway, the Netherlands.</span><span class="m"><b>TRIP MAP</b><span>2026-07</span></span></a>
-      <a class="card pink" href="https://idvorkin-ai-tools.github.io/quack-track/"><span class="t">Quack Track — Leave a duck. Watch it travel.</span><span class="d">Duck Duck Jeep, but for any car. Leave a tagged rubber duck on a parked car, a stranger scans the QR, and its journey grows on a map. Tracks ducks, never cars or people.</span><span class="m"><b>INTERACTIVE</b><span>2026-06</span></span></a>
-      <a class="card pink" href="https://idvorkin-ai-tools.github.io/larry-voice-samples/"><span class="t">Larry Voice Catalog</span><span class="d">Gemini 3.1 Flash TTS preview samples for Larry, the AI life coach: one page of candidate voices, side by side.</span><span class="m"><b>SAMPLES</b><span>2026-04</span></span></a>
+  <section class="door pink" id="toys"><span class="was" id="viz"></span><span class="was" id="tab-viz"></span><span class="was" id="tab-toys"></span>
+    <h2>Things to play with</h2>
+    <div class="in">
+      <a class="card pink start" href="https://activation-energy-game.surge.sh"><span class="go">Start here</span><span class="t">Activation-energy games</span><span class="d">Short games about willpower, choices, and why starting is the hard part.</span></a>
+      <details>
+        <summary>More</summary>
+        <div class="grid">
+          <a class="card pink" href="https://idvork.in/staying-afloat"><span class="t">Staying afloat</span><span class="d">Stress is the water: add balloons and weights and see when you sink.</span></a>
+          <a class="card pink" href="https://idvorkin-ai-tools.github.io/quack-track/"><span class="t">Quack Track</span><span class="d">Leave a tagged rubber duck on a car and watch its journey grow on a map.</span></a>
+          <a class="card pink" href="https://idvorkin-ai-tools.github.io/gutter-model-playground/"><span class="t">Gutter model playground</span><span class="d">One cartoon scene drawn by many image models, with what each picture cost.</span></a>
+          <a class="card pink" href="https://idvorkin-ai-tools.github.io/larry-voice-samples/"><span class="t">Larry voice catalog</span><span class="d">Computer voices reading the same line, side by side.</span></a>
+        </div>
+      </details>
     </div>
   </section>
 
-  <p class="note">Every site here is its own repo under <a href="https://github.com/idvorkin-ai-tools" target="_blank" rel="noopener">github.com/idvorkin-ai-tools</a>; the source, the build notes and the PR discussion are one click from any page. Missing something? Open an issue on this index's repo.</p>
+  <section id="page-hits" hidden>
+    <h2>Pages inside the sites</h2>
+    <ul></ul>
+  </section>
 </main>
-<footer>idvorkin-ai-tools · index generated 2026-09-20 · <a href="https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io">source</a></footer>
+<footer>How these are made: <a href="kinds.html">kinds of explainer</a> · <a href="strategies.html">production strategies</a> · <a href="https://github.com/idvorkin-ai-tools" target="_blank" rel="noopener">every site’s source</a> · <a href="https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io">this page’s source</a></footer>
 <script>
-// Tabs over the groups (Igor 2026-11-21: "This page is getting too long").
-// Without JS the tab row is plain anchor links and every group shows.
+// Doors: each question shows its "start here" card; the rest sit in a
+// <details>. Without JS they still open and close, and links to #ids work.
 (function () {
-  var nav = document.querySelector(".tabs");
-  var panels = document.querySelectorAll("section[data-tab]");
-  if (!nav || !panels.length) return;
-  var tabs = nav.querySelectorAll("a");
-  nav.setAttribute("role", "tablist");
-  for (var i = 0; i < tabs.length; i++) {
-    tabs[i].setAttribute("role", "tab");
-    tabs[i].setAttribute("aria-controls", tabs[i].hash.slice(1));
-  }
-  for (var j = 0; j < panels.length; j++) {
-    panels[j].setAttribute("role", "tabpanel");
-    panels[j].setAttribute("aria-labelledby", "tab-" + panels[j].id);
-  }
-  document.querySelector("main").classList.add("tabbed");
-  function show(scroll) {
-    var id = decodeURIComponent(location.hash.slice(1));
-    var panel = document.getElementById(id);
-    if (!panel || !panel.hasAttribute("data-tab")) panel = panels[0];
-    for (var k = 0; k < panels.length; k++)
-      panels[k].classList.toggle("on", panels[k] === panel);
-    for (var t = 0; t < tabs.length; t++) {
-      var sel = tabs[t].hash === "#" + panel.id;
-      tabs[t].setAttribute("aria-selected", sel ? "true" : "false");
-      tabs[t].tabIndex = sel ? 0 : -1;
-      if (sel)
-        nav.scrollLeft = tabs[t].offsetLeft - nav.offsetLeft - 16;
-    }
-    // A hash jump scrolls to the panel; keep the tab row in view instead.
-    if (scroll) {
-      var bar = document.querySelector(".bar");
-      var top = nav.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 12;
-      if (window.scrollY > top) window.scrollTo(0, top);
-    }
-  }
-  window.addEventListener("hashchange", function () { show(true); });
-  nav.addEventListener("keydown", function (e) {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    var cur = nav.querySelector('[aria-selected="true"]');
-    var list = Array.prototype.slice.call(tabs);
-    var n = list.indexOf(cur) + (e.key === "ArrowRight" ? 1 : -1);
-    if (n < 0 || n >= list.length) return;
-    e.preventDefault();
-    list[n].focus();
-    list[n].click();
+  var doors = Array.prototype.slice.call(document.querySelectorAll(".door"));
+  doors.forEach(function (d) {
+    d.querySelector("summary").textContent = d.querySelectorAll("details .card").length + " more";
   });
-  show(!!location.hash);
-  window.showTab = show;
-})();
+  // A link to a door, or to one of the old group ids inside it, opens it.
+  function openHash() {
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var d = el && el.closest(".door");
+    if (!d) return;
+    d.querySelector("details").open = true;
+    d.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openHash);
+  openHash();
 
-// Search across every tab, client-side (Igor 2026-11-22: "search on the
-// idvorkin-ai-tools index page, client-side, the way the blog does it").
-// ponytail: substring match over each card's title + description, every word
-// must hit. Fine for ~40 cards; past a few hundred, or to search inside each
-// map's own pages, swap in MiniSearch over a generated JSON like the blog.
-(function () {
-  var wrap = document.querySelector(".search");
+  // Search: the cards here, then the pages inside each site from search.json
+  // (built by scripts/build_search.py), fetched on first use.
+  // ponytail: substring match, every word must hit; swap in MiniSearch past
+  // a few thousand pages.
+  var MAX_PAGES = 20;
+  var main = document.querySelector("main");
   var input = document.getElementById("q");
   var status = document.getElementById("q-status");
-  var main = document.querySelector("main");
-  var panels = document.querySelectorAll("section[data-tab]");
-  if (!wrap || !input || !panels.length) return;
-  wrap.hidden = false;
+  var hits = document.getElementById("page-hits");
+  var list = hits.querySelector("ul");
+  var pages = null, loading = null, wasOpen = null;
+  document.querySelector(".search").hidden = false;
 
-  var cards = Array.prototype.map.call(document.querySelectorAll("section[data-tab] .card"), function (c) {
-    var t = c.querySelector(".t"), d = c.querySelector(".d");
-    return { el: c, text: ((t ? t.textContent : "") + " " + (d ? d.textContent : "")).toLowerCase() };
+  var sites = {};
+  var cards = Array.prototype.map.call(document.querySelectorAll(".door .card"), function (c) {
+    var t = c.querySelector(".t").textContent;
+    sites[new URL(c.href).pathname] = t;
+    return { el: c, text: norm(t + " " + c.querySelector(".d").textContent) };
   });
-  // Each sub-group heading goes with the grid that follows it.
-  var subs = Array.prototype.map.call(document.querySelectorAll("section[data-tab] h3.sub"), function (h) {
-    var g = h.nextElementSibling;
-    while (g && !g.classList.contains("grid")) g = g.nextElementSibling;
-    return { h: h, grid: g };
-  });
-  var hits = [];
-  for (var i = 0; i < panels.length; i++) {
-    var span = document.createElement("span");
-    span.className = "hits";
-    var h2 = panels[i].querySelector("h2");
-    if (h2) h2.appendChild(span);
-    hits.push(span);
+
+  function norm(s) { return s.toLowerCase().replace(/[\u2018\u2019]/g, "'"); }
+
+  function load() {
+    loading = loading || fetch("search.json").then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      pages = d.pages.filter(function (p) { return p.u !== "/"; }).map(function (p) {
+        return { u: p.u, t: p.t, h: p.h || [], title: norm(p.t), text: norm(p.t + " " + (p.h || []).join(" ")) };
+      });
+    }).catch(function () { pages = []; loading = null; }).then(run);
   }
 
   function setUrl(q) {
@@ -306,36 +303,65 @@
     history.replaceState(null, "", u.pathname + u.search + u.hash);
   }
 
+  function pageRow(p, words) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    var root = (/^\/[^/]+\//.exec(p.u) || [p.u])[0];
+    var head = p.h.filter(function (h) {
+      h = norm(h);
+      return words.some(function (w) { return h.indexOf(w) !== -1; });
+    })[0];
+    a.href = p.u.replace(/^\//, location.protocol === "file:" ? "https://idvorkin-ai-tools.github.io/" : "/");
+    a.textContent = p.t;
+    li.appendChild(a);
+    var sub = [sites[root], head].filter(Boolean).join(" · ");
+    if (sub) {
+      var s = document.createElement("span");
+      s.textContent = sub;
+      li.appendChild(s);
+    }
+    list.appendChild(li);
+  }
+
   function run() {
     var q = input.value.trim();
-    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var words = norm(q).split(/\s+/).filter(Boolean);
+    function all(text) { return words.every(function (w) { return text.indexOf(w) !== -1; }); }
     setUrl(q);
+    list.textContent = "";
+    hits.hidden = true;
+    main.classList.toggle("searching", !!words.length);
     if (!words.length) {
-      main.classList.remove("searching");
       status.textContent = "";
-      if (window.showTab) window.showTab(false);
+      if (wasOpen) doors.forEach(function (d, i) { d.querySelector("details").open = wasOpen[i]; });
+      wasOpen = null;
       return;
     }
-    main.classList.add("searching");
-    var total = 0, groups = 0;
+    if (!wasOpen) wasOpen = doors.map(function (d) { return d.querySelector("details").open; });
+    var n = 0;
     cards.forEach(function (c) {
-      var ok = words.every(function (w) { return c.text.indexOf(w) !== -1; });
+      var ok = all(c.text);
       c.el.classList.toggle("nohit", !ok);
+      if (ok) n++;
     });
-    subs.forEach(function (s) {
-      var any = s.grid && s.grid.querySelector(".card:not(.nohit)");
-      s.h.classList.toggle("nohit", !any);
+    document.querySelectorAll(".door, .door details, .door .grid").forEach(function (b) {
+      b.classList.toggle("nohit", !b.querySelector(".card:not(.nohit)"));
     });
-    for (var p = 0; p < panels.length; p++) {
-      var n = panels[p].querySelectorAll(".card:not(.nohit)").length;
-      panels[p].classList.toggle("miss", n === 0);
-      hits[p].textContent = n + (n === 1 ? " match" : " matches");
-      total += n;
-      if (n) groups++;
-    }
-    status.textContent = total
-      ? total + (total === 1 ? " match" : " matches") + " in " + groups + (groups === 1 ? " group" : " groups") + " · Esc to clear"
-      : "Nothing matches \u201c" + q + "\u201d · Esc to clear";
+    document.querySelectorAll(".door h3.sub").forEach(function (h) {
+      h.classList.toggle("nohit", h.nextElementSibling.classList.contains("nohit"));
+    });
+    doors.forEach(function (d) { d.querySelector("details").open = true; });
+    var found = [];
+    if (pages) {
+      found = pages.filter(function (p) { return all(p.text); });
+      found.sort(function (a, b) { return all(b.title) - all(a.title); });
+      found.slice(0, MAX_PAGES).forEach(function (p) { pageRow(p, words); });
+      hits.hidden = !found.length;
+    } else load();
+    if (!pages) status.textContent = n + (n === 1 ? " site" : " sites") + " · looking inside them…";
+    else if (n + found.length)
+      status.textContent = n + (n === 1 ? " site" : " sites") + " · " + found.length + (found.length === 1 ? " page" : " pages") +
+        (found.length > MAX_PAGES ? ", best " + MAX_PAGES + " shown" : "") + " · Esc to clear";
+    else status.textContent = "Nothing matches “" + q + "” · Esc to clear";
   }
 
   input.addEventListener("input", run);

@@ -6,7 +6,7 @@
 
 Stdlib only, so the nightly Action needs no installs. Two parts:
 
-  maps  - every card on index.html: title, description, URL, kind.
+  maps  - every card on index.html: title, description, URL.
   pages - every live Pages site a card links to, crawled from its front
           page through same-site links, plus the org's own pages: each
           page's URL, title and h2/h3 headings.
@@ -48,7 +48,7 @@ def clean(s: str, n: int = MAX_TEXT) -> str:
 
 
 class Cards(HTMLParser):
-    """The <a class="card"> tiles on index.html, with their .t/.d/.m spans."""
+    """The <a class="card"> tiles on index.html, with their .t/.d spans."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -61,15 +61,13 @@ class Cards(HTMLParser):
         a = dict(attrs)
         cls = (a.get("class") or "").split()
         if tag == "a" and "card" in cls:
-            self.card = {"u": urljoin(HOST, a.get("href") or ""), "t": "", "d": "", "k": ""}
+            self.card = {"u": urljoin(HOST, a.get("href") or ""), "t": "", "d": ""}
             return
         if self.card is None:
             return
         if tag == "span" and self.field is None and cls[:1] in (["t"], ["d"]):
             self.field, self.depth = cls[0], 0
-        elif tag == "b" and self.field is None:
-            self.field, self.depth = "k", 0
-        elif self.field and tag in ("span", "b"):
+        elif self.field and tag == "span":
             self.depth += 1
 
     def handle_endtag(self, tag):
@@ -79,7 +77,7 @@ class Cards(HTMLParser):
             self.cards.append(self.card)
             self.card = None
             self.field = None
-        elif self.field and tag in ("span", "b"):
+        elif self.field and tag == "span":
             if self.depth:
                 self.depth -= 1
             else:
@@ -192,7 +190,7 @@ def main() -> int:
     maps, urls = [], []
     for c in cards.cards:
         if c["u"] in urls:
-            continue  # a card listed under two tabs
+            continue
         urls.append(c["u"])
         m = {k: clean(v, 400 if k == "d" else MAX_TEXT) for k, v in c.items()}
         m["u"] = rel(m["u"])
