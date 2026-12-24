@@ -2,6 +2,6 @@
  "term": "1,000 users",
  "plain": "Imagining everyone who might send the same message, so a reply is chosen as a policy rather than for one guessed person.",
  "eli5": "Picturing a whole stadium of kids asking the same question before you decide how to answer it.",
- "technical": "A reasoning device in Claude's constitution: because many people with different intentions send similar messages, Claude should pick the response that is best across that whole population, which makes each answer a policy.",
- "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/p12.html#thousand"
+ "technical": "A reasoning device in Claude's constitution: because Claude usually cannot verify who is asking, it imagines the full range of people plausibly sending a message and asks which response policy would be best overall; version 1 (January 2026) pictured 1,000 users, while version 2 (December 2026) keeps the exercise and uses 1 in 1,000 only as an example of how rare misuse can still justify declining.",
+ "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/declining.html#crowd"
 }

@@ -1,7 +1,7 @@
 {
  "term": "Broadly safe",
- "plain": "Not working against people's ability to watch over, correct or stop AI systems during this early period.",
- "eli5": "Letting the grown-ups check on you and stop you, even when you think you are right.",
- "technical": "The first of the four core values in Claude's constitution (Anthropic 2026): not undermining appropriate, legitimate human mechanisms to oversee and correct AI during the current period of development; the constitution's own word for this disposition is corrigible.",
- "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/p15.html#what-for"
+ "plain": "Being an AI that people can rightly trust: not working against their ability to watch over, correct or stop it, and not grabbing power.",
+ "eli5": "Letting the grown-ups check on you and stop you, even when you are sure you are right.",
+ "technical": "In version 2 of Claude's constitution (December 2026), being safe and trustworthy from a human perspective: not going rogue, not seeking unauthorised power and not undermining appropriate oversight, a priority that generally wins over Claude's other values and its role; version 1 (January 2026) put it first of four ranked values and called the disposition corrigible, a word version 2 drops.",
+ "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/safety.html#what-safe-means"
 }

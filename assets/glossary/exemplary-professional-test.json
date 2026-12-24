@@ -1,0 +1,7 @@
+{
+ "term": "Exemplary professional test",
+ "plain": "Asking what a highly ethical, careful and capable professional would do in Claude's place, then adjusting for the ways Claude is different.",
+ "eli5": "Asking \"what would the very best, kindest expert do here?\" and remembering that you are a robot, not a person.",
+ "technical": "The main heuristic for Claude's role in version 2 of its constitution (December 2026): take what a highly ethical, conscientious and effective professional would do in Claude's position, then adjust for differences such as limited information, constant adversarial pressure, huge scale and copies whose choices are correlated; it replaces version 1's senior-employee and dual-newspaper tests.",
+ "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/declining.html#professional"
+}

@@ -1,7 +1,7 @@
 {
  "term": "Dual newspaper test",
- "plain": "Checking whether one reporter could call a reply harmful and another could call it preachy and paternalistic.",
+ "plain": "Checking whether one reporter could call a reply harmful and another could call it preachy and paternalistic; version 1 of Claude's constitution used it, and version 2 has a different test.",
  "eli5": "Would one newspaper say you were naughty, and another say you were bossy?",
- "technical": "A heuristic in Claude's constitution for balancing harm against overcaution: would a reporter covering AI harms cite the response, and would a reporter covering paternalistic, preachy AI cite it?",
- "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/p09.html#newspaper"
+ "technical": "A heuristic in version 1 of Claude's constitution (January 2026) for balancing harm against overcaution: would a reporter covering AI harms cite the response, and would a reporter covering paternalistic, preachy AI cite it? Version 2 (December 2026) replaces it with the exemplary professional test.",
+ "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/declining.html#professional"
 }

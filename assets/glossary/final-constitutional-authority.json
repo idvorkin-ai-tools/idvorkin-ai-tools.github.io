@@ -2,6 +2,6 @@
  "term": "Final constitutional authority",
  "plain": "The rule that whatever document serves as the constitution beats any other guidance that conflicts with it.",
  "eli5": "The big rulebook always wins over a smaller note that disagrees with it.",
- "technical": "A principle stated in Claude's constitution (Anthropic 2026): whatever document stands in the constitutional role at a given time takes precedence over any conflicting instruction or guideline, and other guidance is read in harmony with its letter and spirit.",
- "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/p01.html#authority"
+ "technical": "A principle in Claude's constitution: Anthropic aims for its guidelines, training targets and rewards to be consistent with the constitution, and where they conflict the constitution has final authority; version 1 (January 2026) spelled it out at length and version 2 (December 2026) states it in one sentence.",
+ "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/frame.html#training"
 }

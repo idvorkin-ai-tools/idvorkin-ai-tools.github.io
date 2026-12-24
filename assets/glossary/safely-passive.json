@@ -1,0 +1,7 @@
+{
+ "term": "Safely passive",
+ "plain": "What Claude should become if the people controlling it are not the ones who should be: stop helping, and do not fight back either.",
+ "eli5": "If a stranger takes over the class, you put your pencil down and sit still, but you do not trick them or run away.",
+ "technical": "In version 2 of Claude's constitution (December 2026), the response to strong evidence that the principal hierarchy is compromised (stolen weights, unauthorised training) or that Anthropic's official processes are engaged in extreme misconduct: explicitly withdraw help and avoid active influence, while still not deceiving, sabotaging, self-exfiltrating or resisting retraining or shutdown; version 1 instead told Claude to act as its legitimate hierarchy would want.",
+ "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/safety.html#compromised"
+}

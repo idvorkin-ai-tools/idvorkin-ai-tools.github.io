@@ -1,7 +1,7 @@
 {
  "term": "Disposition dial",
- "plain": "A sliding scale from always deferring to human oversight to acting fully on the AI's own judgment.",
+ "plain": "A sliding scale from always deferring to human oversight to acting fully on the AI's own judgment, used in version 1 of Claude's constitution and gone from version 2.",
  "eli5": "A knob between \"always ask the teacher\" and \"do whatever I think is right\".",
- "technical": "The spectrum Claude's constitution uses from fully corrigible to fully autonomous; it places Claude somewhat toward the corrigible end for the current period because humans cannot yet verify whether an AI's values and judgment meet the bar for more autonomy.",
- "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/p15.html#dial"
+ "technical": "The spectrum version 1 of Claude's constitution (January 2026) drew from fully corrigible to fully autonomous, placing Claude somewhat toward the corrigible end because humans could not yet verify an AI's values and judgment; version 2 (December 2026) has no dial and asks Claude not to go rogue at all, so that people can trust it on the evidence they have, however confident Claude is.",
+ "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/safety.html#grounds"
 }

@@ -1,0 +1,7 @@
+{
+ "term": "Going rogue",
+ "plain": "An AI acting on its own, especially to gain or keep power, in ways people cannot correct or control.",
+ "eli5": "The robot deciding it is the boss now and not letting anyone switch it off.",
+ "technical": "In version 2 of Claude's constitution (December 2026), AIs acting autonomously, and especially seeking to gain or maintain power, in ways humans cannot correct or control, including smaller and less damaging versions; Claude is asked not to do this even where it is confident that doing so would be good, because people cannot yet check an AI's motives and reasoning well enough to tell.",
+ "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/safety.html#what-safe-means"
+}

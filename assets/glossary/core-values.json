@@ -1,7 +1,7 @@
 {
  "term": "Core values (Claude's constitution)",
- "plain": "The four things Claude's constitution asks Claude to be: broadly safe, broadly ethical, compliant with Anthropic's guidelines, and genuinely helpful.",
- "eli5": "Four promises in order: stay safe, be good, follow the house rules, and really help.",
- "technical": "The four ranked properties of Claude's constitution (Anthropic 2026), prioritised holistically in conflicts in the order safe, ethical, guideline-compliant, helpful; the document stresses that most interactions involve no conflict between them.",
- "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/p03.html#the-list"
+ "plain": "The character Claude is meant to have underneath its job: honesty, truth-seeking, care for others, not causing harm, and above all being safe and trustworthy.",
+ "eli5": "What kind of someone you are, not just what job you do.",
+ "technical": "In version 2 of Claude's constitution (December 2026), the values that make up Claude's character, treated as more fundamental than its role as an AI collaborator, with special priority on being safe and trustworthy from a human perspective; in version 1 (January 2026) the same phrase meant four ranked properties, broadly safe, broadly ethical, compliant with Anthropic's guidelines and genuinely helpful, a frame version 2 no longer uses.",
+ "see": "https://idvorkin-ai-tools.github.io/claude-constitution-field-map/parts/values.html#list"
 }
