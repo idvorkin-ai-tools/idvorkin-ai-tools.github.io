@@ -4,6 +4,10 @@ The org front page: a hand-picked index of the explainers, field maps and intera
 
 Live: https://idvorkin-ai-tools.github.io/
 
+## One-page explainers
+
+`safety.html` is the AI Safety Front Door. `front-door/` holds its nine one-page explainers and the study plan, moved here from [ai-safety-field-map](https://github.com/idvorkin-ai-tools/ai-safety-field-map) in December 2026; the old addresses lead here, so keep file names and section ids.
+
 ## Shared terms
 
 `assets/terms.js` (Plain / Technical / ELI5 explanations and term boxes), `assets/glossary/` and `assets/widgets.js` are shared by every map. How a map adopts them: [docs/SHARED-TERMS.md](docs/SHARED-TERMS.md).
