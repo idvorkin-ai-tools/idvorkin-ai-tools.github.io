@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A study plan for AI safety · AI Safety, one page</title>
+<meta name="description" content="A four-phase plan for an engineer moving into AI safety, with a checklist, and the six papers everyone cites." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="paper.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+<style>html:is([data-tech="on"],[data-eli5="on"]) .plain-only,html:not([data-tech="on"]) .tech-only,html:not([data-eli5="on"]) .eli5-only,html[data-tech="on"] .no-tech{display:none!important}</style>
+<style>.front-door{margin:0 auto 0 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;white-space:nowrap;color:inherit;opacity:.72;text-decoration:none}.front-door:hover{opacity:1}@media(max-width:560px){header .bar-in,header .nav-in{flex-wrap:wrap;row-gap:6px}}</style>
+<style>
+  .road{margin-top:8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+  .road-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .road-head .ttl{font-family:"IBM Plex Mono";font-size:13px;letter-spacing:.04em;color:var(--ink)}
+  .meter{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .meter .bar{width:120px;height:7px;border-radius:4px;background:#0e1115;overflow:hidden;border:1px solid var(--line)}
+  .meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--off),var(--def));transition:width .4s ease}
+  .meter .pct{font-family:"IBM Plex Mono";font-size:12px;color:var(--ink-dim);min-width:34px;text-align:right}
+  .phase{padding:14px 20px;border-top:1px solid var(--line-soft)}
+  .phase:first-child{border-top:none}
+  .phase .ph{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--off);margin-bottom:4px}
+  .phase .ph .wk{color:var(--ink-dim);margin-left:8px;letter-spacing:.04em}
+  .task{display:flex;gap:12px;padding:9px 0;cursor:pointer;align-items:flex-start;border-top:1px solid var(--line-soft)}
+  .task:first-of-type{border-top:none}
+    display:flex;align-items:center;justify-content:center;transition:.15s}
+  .box svg{width:11px;height:11px;opacity:0;transition:.15s}
+  .task.done .box{background:var(--def);border-color:var(--def)}
+  .task.done .box svg{opacity:1}
+  .task.done .txt{color:var(--ink-dim);text-decoration:line-through;text-decoration-color:var(--def-deep)}
+  .task .txt{font-size:14.5px;color:var(--ink);line-height:1.45}
+  .task .txt em{font-style:normal;color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ink-dim);flex-shrink:0;margin-top:2px;
+    display:flex;align-items:center;justify-content:center;transition:.15s}
+.task .txt a{color:var(--def)}
+.task .txt{min-width:0}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="dot"></span>AI&nbsp;SAFETY&nbsp;//&nbsp;ONE&nbsp;PAGE</div>
+  <a class="back" href="../safety.html#pages">&larr; Front Door</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span>getting started</span></div>
+  <h1>A study plan</h1>
+  <div class="authors">For an engineer moving into AI safety, in about ten weeks.</div>
+  <p class="lead">Each phase needs the one before it: first the ideas, then the ways things fail, then the techniques, then something you build yourself. Tick things off as you go. The ticks stay on this device.</p>
+
+  <h2 id="ideas">Three ideas to hold on to</h2>
+  <p>We train a model on a stand-in for what we want, such as a loss, a reward or a <span class="term" data-term="reward-model">preference model</span>. A capable optimizer uses every gap between the stand-in and what we meant.</p>
+  <ul>
+    <li><strong><span class="term" data-term="inner-outer-alignment">Outer alignment</span></strong>: is the objective we wrote down what we want?</li>
+    <li><strong>Inner alignment</strong>: does the trained model pursue that objective, or something that only went along with it in training?</li>
+    <li><strong><span class="term" data-term="scalable-oversight">Scalable oversight</span></strong>: how do we supervise a system that knows more than we do?</li>
+  </ul>
+
+  <h2 id="start">The plan</h2>
+  <div class="road">
+    <div class="road-head">
+      <span class="ttl mono">Your progress</span>
+      <div class="meter"><div class="bar"><div class="fill" id="fill"></div></div><span class="pct mono" id="pct">0%</span></div>
+    </div>
+    <div class="phase">
+      <div class="ph">Phase 1: Mental model <span class="wk">weeks 1–2</span></div>
+      <div class="task" data-id="s1a"><span class="box"><svg viewBox="0 0 12 12"><path d="M1 6l3 3 7-7" stroke="#06181b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Read <a href="concrete-problems.html">Concrete Problems in AI Safety</a> and internalize outer vs inner alignment<em>Almost everything else hangs off the three ideas above.</em></span></div>
+      <div class="task" data-id="s1b"><span class="box"><svg viewBox="0 0 12 12"><path d="M1 6l3 3 7-7" stroke="#06181b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Learn the failure modes cold: <a href="https://idvorkin-ai-tools.github.io/misalignment-field-map/parts/p02.html">specification gaming and reward hacking</a>, <a href="https://idvorkin-ai-tools.github.io/misalignment-field-map/parts/p01.html#gmg">goal misgeneralization</a>, <a href="https://idvorkin-ai-tools.github.io/misalignment-field-map/parts/p01.html#hiding">deceptive alignment</a>, <a href="power-seeking.html">power-seeking</a><em>How you reason about what could break.</em></span></div>
+    </div>
+    <div class="phase">
+      <div class="ph">Phase 2: The techniques <span class="wk">weeks 3–5</span></div>
+      <div class="task" data-id="s2a"><span class="box"><svg viewBox="0 0 12 12"><path d="M1 6l3 3 7-7" stroke="#06181b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Work through <a href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/unit2/ch3.html">RLHF</a>, then <a href="https://idvorkin-ai-tools.github.io/claude-constitution-field-map/origin/index.html">Constitutional AI</a>, then <a href="scalable-oversight.html">scalable oversight</a> (<a href="debate.html">debate</a>, <a href="weak-to-strong.html">weak-to-strong</a>)<em>How alignment is actually trained, and where it breaks.</em></span></div>
+      <div class="task" data-id="s2b"><span class="box"><svg viewBox="0 0 12 12"><path d="M1 6l3 3 7-7" stroke="#06181b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Read about <a href="https://idvorkin-ai-tools.github.io/misalignment-field-map/parts/p03.html">Sleeper Agents</a> and why adversarial training didn&rsquo;t fix it<em>The sharpest current evidence that behavioral safety isn't enough.</em></span></div>
+    </div>
+    <div class="phase">
+      <div class="ph">Phase 3: Go deep on one lane <span class="wk">weeks 6–9</span></div>
+      <div class="task" data-id="s3a"><span class="box"><svg viewBox="0 0 12 12"><path d="M1 6l3 3 7-7" stroke="#06181b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Pick <a href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/unit4/ch2.html">interpretability</a> or <a href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/unit3/ch1.html">evals</a> and build something: train a small sparse autoencoder, or run a dangerous-capability eval<em>Depth in one lane beats a survey of all of them.</em></span></div>
+      <div class="task" data-id="s3b"><span class="box"><svg viewBox="0 0 12 12"><path d="M1 6l3 3 7-7" stroke="#06181b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Follow the <a href="https://www.alignmentforum.org/" target="_blank" rel="noopener">Alignment Forum</a> and one lab&rsquo;s safety blog; reproduce one result<em>The field moves monthly: plug into the live conversation.</em></span></div>
+    </div>
+    <div class="phase">
+      <div class="ph">Phase 4: Contribute <span class="wk">weeks 10+</span></div>
+      <div class="task" data-id="s4a"><span class="box"><svg viewBox="0 0 12 12"><path d="M1 6l3 3 7-7" stroke="#06181b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Write up what you found, or apply to a lab/nonprofit/MATS-style program<em>Public artifacts and reproductions are how you get taken seriously.</em></span></div>
+    </div>
+  </div>
+
+  <h2 id="canon">The papers everyone cites</h2>
+  <ul>
+    <li><a class="lnk" href="concrete-problems.html">Concrete Problems in AI Safety</a>, Amodei et al., 2016. Five failure modes that still frame the field.</li>
+    <li><a class="lnk" href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/unit2/ch3.html#robots-2017">Deep RL from Human Preferences</a>, Christiano et al., 2017. A reward learned from people choosing between two clips. The seed of RLHF.</li>
+    <li><a class="lnk" href="debate.html">AI Safety via Debate</a>, Irving et al., 2018. Two AIs argue and a person judges.</li>
+    <li><a class="lnk" href="https://idvorkin-ai-tools.github.io/claude-constitution-field-map/origin/index.html">Constitutional AI</a>, Bai et al., 2022. Written principles and AI feedback in place of human labels for every harm.</li>
+    <li><a class="lnk" href="weak-to-strong.html">Weak-to-Strong Generalization</a>, Burns et al., 2023. Can a weak supervisor bring out what a stronger model can do?</li>
+    <li><a class="lnk" href="https://idvorkin-ai-tools.github.io/misalignment-field-map/parts/p03.html">Sleeper Agents</a>, Hubinger et al., 2024. A planted backdoor that survived safety training.</li>
+  </ul>
+  <p>Two more shelves: <a class="lnk" href="https://idvorkin-ai-tools.github.io/misalignment-field-map/parts/p01.html#mesa">Risks from Learned Optimization</a> (2019) for the theory of inner goals, and the papers on <a class="lnk" href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/unit4/ch1.html">features, circuits and superposition</a> for looking inside.</p>
+
+  <h2 id="definitions">Definitions</h2>
+  <div data-terms-list></div>
+</main>
+<footer>Part of <a href="../safety.html">the AI Safety Front Door</a> · from the AI Safety map of June 2026 · links updated December 2026</footer>
+<script>
+(function(){
+  var KEY='aisafety-roadmap-v1',state={},tasks=[].slice.call(document.querySelectorAll('.task')),fill=document.getElementById('fill'),pct=document.getElementById('pct');
+  try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function render(){var done=0;tasks.forEach(function(t){var on=!!state[t.dataset.id];t.classList.toggle('done',on);t.querySelector('.box').setAttribute('aria-checked',on);if(on)done++});
+    var p=Math.round(done/tasks.length*100);fill.style.width=p+'%';pct.textContent=p+'%'}
+  tasks.forEach(function(t){var b=t.querySelector('.box');b.setAttribute('role','checkbox');b.setAttribute('tabindex','0');b.setAttribute('aria-label',t.querySelector('.txt').textContent.slice(0,90));
+    function toggle(){state[t.dataset.id]=!state[t.dataset.id];render();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+    t.addEventListener('click',function(ev){if(ev.target.closest('a,.gl-chip,.gl-box'))return;toggle()});
+    b.addEventListener('keydown',function(ev){if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();toggle()}})});
+  render();
+})();
+</script>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" data-repo="idvorkin-ai-tools/idvorkin-ai-tools.github.io" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>
