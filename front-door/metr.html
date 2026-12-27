@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>METR · AI Safety, one page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="paper.css" />
+<script>try{var m=localStorage.getItem('aitools-mode')||localStorage.getItem('llm-judges-mode');if(m==='tech'||m==='eli5')document.documentElement.setAttribute('data-'+m,'on')}catch(e){}</script>
+<style>html:is([data-tech="on"],[data-eli5="on"]) .plain-only,html:not([data-tech="on"]) .tech-only,html:not([data-eli5="on"]) .eli5-only,html[data-tech="on"] .no-tech{display:none!important}</style>
+<style>.front-door{margin:0 auto 0 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;white-space:nowrap;color:inherit;opacity:.72;text-decoration:none}.front-door:hover{opacity:1}@media(max-width:560px){header .bar-in,header .nav-in{flex-wrap:wrap;row-gap:6px}}</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="dot"></span>AI&nbsp;SAFETY&nbsp;//&nbsp;ONE&nbsp;PAGE</div>
+  <a class="back" href="../safety.html#pages">&larr; Front Door</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span>evals &amp; dangerous capabilities</span><span class="box bb mono">the third party</span></div>
+  <h1>METR</h1>
+  <div class="authors">Model Evaluation &amp; Threat Research</div>
+  <div class="paperlink"><span class="lbl">Org</span><a href="https://metr.org/" target="_blank" rel="noopener">METR ↗</a></div>
+  <p class="lead plain-only">An independent nonprofit that scientifically measures whether and when frontier AI systems acquire the autonomous, agentic capabilities that could pose catastrophic risk.</p>
+  <p class="lead tech-only">The 50% time horizon is the human-professional task length at which a model's fitted success probability on METR's agentic task suite is 50%. It has doubled roughly every 6 to 7 months since 2019, and about every 4 months since 2023 on the 2026 suite. In August 2025 GPT-5 measured ~2h17m against a 40-hour concern threshold.</p>
+  <p class="lead eli5-only">Ask: how long a job, timed by how long it takes a grown-up, can the computer helper finish by itself half the time? That number keeps doubling, like a plant that grows twice as tall every six or seven months, and lately faster.</p>
+  <h2 id="what-they-do">What they do</h2>
+  <p>METR runs <strong>independent, third-party evaluations</strong> of frontier models, focused on autonomous task completion and the capacity to accelerate AI R&amp;D — the capability dimensions most relevant to catastrophic risk. They build agentic task suites with calibrated human baselines and run them as structured experiments rather than one-off demos. They partner with labs for <strong>pre-deployment access</strong> (METR names OpenAI, Anthropic, Google DeepMind, Meta and Amazon as companies that have provided access and tokens), but <strong>take no compensation</strong> for the work and also evaluate models independently after release. That independence is the point: the goal is an outside read on capability, not a vendor benchmark.</p>
+  <h2 id="the-time-horizon-metric">The time-horizon metric</h2>
+  <p>Their signature result is the <strong><span class="term" data-term="time-horizon">50%-task-completion time horizon</span></strong>: the length of a task — measured by how long it takes a human professional — that a model can complete autonomously with <strong>~50% reliability</strong>. It collapses a model's agentic capability into one human-time number, which makes models comparable across a single trend line rather than a grab-bag of pass-rates.</p>
+  <ul>
+    <li>METR's finding: this 50%-reliability horizon has <strong>roughly doubled about every 6 to 7 months since 2019</strong>, and about every 4 months since 2023 on the newer task suite (<a class="lnk" href="https://metr.org/time-horizons/" target="_blank" rel="noopener">Time Horizon 1.1</a>, January 2026).</li>
+    <li>For scale: METR's August 2025 report put GPT-5 at a ~2h17m 50% horizon on agentic software tasks (about 3h23m when re-measured on the 2026 suite), against a 40-hour concern threshold. By April 2026 an early Claude Mythos Preview measured about 17 hours; METR calls anything above 16 hours unreliable with the current suite. (Updated 23 December 2026; <a class="lnk" href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/unit3/ch4.html">Technical AI Safety 3.4</a>).</li>
+    <li>The measure is reliability-dependent — the 80% horizon (tasks done 4-out-of-5 times) is meaningfully shorter than the 50% one.</li>
+    <li>It's an empirical trend on their task distribution, not a law; whether it generalizes to messy real-world work is an open extrapolation, which is why the precise definition matters.</li>
+  </ul>
+  <p class="lab-try"><b>Try this</b>Press "Reaches 40 hours" to see where the straight line meets the concern threshold, then change the doubling time and watch the crossing move.</p>
+  <div class="lab" data-widget="metr-horizon"></div>
+  <h2 id="why-it-matters">Why it matters</h2>
+  <p>Independent evaluation is load-bearing for the governance scaffolding around frontier AI. <span class="term" data-term="frontier-safety-framework">Responsible Scaling Policies</span> and government oversight both lean on <span class="term" data-term="capability-threshold">capability thresholds</span> — and a lab grading its own homework is a weak check. An outside evaluator with reproducible methods and a quantitative trend line gives that scaffolding something concrete to anchor to, and gives the rest of us an external check on lab self-assessment.</p>
+  <h2 id="definitions">Definitions</h2>
+  <div data-terms-list></div>
+  <h2 id="deeper">Go deeper</h2>
+  <ul>
+    <li><a class="lnk" href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/unit3/ch4.html">Technical AI Safety 3.4, Option 2: OpenAI</a>: METR's GPT-5 time horizon against its 40-hour concern threshold.</li>
+    <li><a class="lnk" href="https://idvorkin-ai-tools.github.io/bridge-preparedness-reports.html#deltas">Lab reports compared</a>: where METR and other outside evaluators appear in lab reports.</li>
+  </ul>
+</main>
+<footer>Part of <a href="../safety.html">the AI Safety Front Door</a> · explainer written June 2026 · verify against the source.</footer>
+<script src="https://idvorkin-ai-tools.github.io/assets/terms.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/widgets.js" defer></script>
+<script src="../lab/metr-horizon.js" defer></script>
+<script src="../widgets/metr-horizon.js" defer></script>
+<!-- Private comments mode, inert unless ?annotate=1 (see assets/annotate.js in idvorkin-ai-tools.github.io) -->
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" data-repo="idvorkin-ai-tools/idvorkin-ai-tools.github.io" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -3,5 +3,5 @@
  "plain": "How much real extra help a model gives someone toward a goal, compared with what they could already do without it.",
  "eli5": "Not just telling someone that a ladder exists, but actually holding it so they can climb higher.",
  "technical": "The marginal increase in a person's ability to cause a harm that model access provides, usually against a baseline such as web search; version 1 of Claude's constitution (January 2026) used \"serious uplift\" in its hard constraint on mass-casualty weapons, version 2 bars any help with creating them, and dangerous-capability evals measure it with uplift trials.",
- "see": "https://idvorkin-ai-tools.github.io/ai-safety-field-map/evals/dangerous-capability-evals.html"
+ "see": "https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/unit3/ch1.html#four-threats"
 }

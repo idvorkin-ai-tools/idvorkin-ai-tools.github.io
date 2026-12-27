@@ -8,7 +8,7 @@ on:
     - cron: "17 * * * *" # hourly, at :17
   push:
     branches: [main]
-    paths: [index.html, "*.html", scripts/build_search.py, .github/workflows/search-index.yml]
+    paths: [index.html, "*.html", "front-door/*.html", scripts/build_search.py, .github/workflows/search-index.yml]
   workflow_dispatch:
 permissions:
   contents: write

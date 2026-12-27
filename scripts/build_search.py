@@ -200,6 +200,7 @@ def main() -> int:
     # own pages (kinds.html, ...) are single pages, not sites.
     sites = [u for u in urls if u.startswith(HOST) and u.endswith("/") and u != HOST]
     sites += [HOST + f.name for f in sorted(ROOT.glob("*.html")) if f.name != "index.html"]
+    sites += [HOST + f"front-door/{f.name}" for f in sorted(ROOT.glob("front-door/*.html")) if f.name != "index.html"]
     if "--maps-only" in sys.argv:
         sites, prev = [], {"pages": []}
     with ThreadPoolExecutor(max_workers=6) as pool:
