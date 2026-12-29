@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>idvorkin-ai-tools — explainers and field maps</title>
-<meta name="description" content="Explainers, field maps and games built by Igor Dvorkin’s AI tools, sorted by question: AI safety, how language models work, testing AI products, coding agents, a good life, how the world works, 3D printing, and things to play with." />
+<meta name="description" content="Explainers, field maps and games built by Igor Dvorkin’s AI tools, sorted by subject: AI, from safety to living with it; life, from feelings and faith to money; and work, software, making things and how the world works." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -29,7 +29,13 @@
   .door,#page-hits{padding:22px 0;border-top:1px solid var(--line);scroll-margin-top:46px}
   .door{position:relative}
   .was{position:absolute;top:0;scroll-margin-top:46px}
-  .door h2,#page-hits h2{font-size:20px;line-height:1.3;font-weight:600;margin:0 0 12px;text-wrap:balance}
+  .door h3,#page-hits h2{font-size:20px;line-height:1.3;font-weight:600;margin:0 0 12px;text-wrap:balance}
+  .part{margin-top:44px}
+  .search + .part{margin-top:36px}
+  .part > h2{font-size:28px;line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+  .searching .part{margin-top:20px}
+  .in > :last-child:not(details){margin-bottom:12px}
+  .none{color:var(--ink-dim);font-size:14.5px;margin:0}
   .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;color:var(--ink);transition:border-color .15s}
   .card:hover{border-color:var(--mark);text-decoration:none}
@@ -46,13 +52,14 @@
   summary:hover{color:var(--ink)}
   .door{padding-bottom:10px}
   details[open]{padding-bottom:12px}
-  h3.sub{font-size:14.5px;font-weight:600;margin:18px 0 8px}
-  summary + h3.sub{margin-top:4px}
+  .door h4{font-size:14.5px;font-weight:600;margin:18px 0 8px}
+  .door summary + h4{margin-top:4px}
   @media(min-width:800px){
     main{padding-top:56px}
     .lead{margin-bottom:32px}
     .door{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0 36px}
-    .door h2{font-size:22px;position:sticky;top:68px;align-self:start;padding-top:12px}
+    .none{padding-top:15px}
+    .door h3{font-size:22px;position:sticky;top:68px;align-self:start;padding-top:12px}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   .search{margin:0 0 24px}
@@ -82,47 +89,51 @@
 </div></header>
 <main>
   <h1>Explainers, field maps, and a few toys</h1>
-  <p class="lead">Pick the question you have. Each one shows where to start; open it for the rest. Built by <a href="https://idvork.in" target="_blank" rel="noopener">Igor Dvorkin</a>’s AI tools, reviewed by Igor.</p>
+  <p class="lead">Pick a subject. Each one shows where to start; open it for the rest. Built by <a href="https://idvork.in" target="_blank" rel="noopener">Igor Dvorkin</a>’s AI tools, reviewed by Igor.</p>
 
   <div class="search" role="search" hidden>
     <div class="box"><input type="search" id="q" placeholder="Search every site and page" aria-label="Search every site and page" autocomplete="off" spellcheck="false" /><kbd>/</kbd></div>
     <p class="status" id="q-status" aria-live="polite"></p>
   </div>
 
+  <div class="part">
+  <h2>AI</h2>
+
   <section class="door" id="safety"><span class="was" id="tab-safety"></span>
-    <h2>Is AI safe, and who decides how it behaves?</h2>
+    <h3>AI safety</h3>
     <div class="in">
       <a class="card start" href="safety.html"><span class="go">Start here</span><span class="t">The Front Door</span><span class="d">Says which question each AI safety map answers, and what order to read them in.</span></a>
       <details>
         <summary>More</summary>
-        <h3 class="sub">The field</h3>
+        <h4>The field</h4>
         <div class="grid">
           <a class="card" href="bridge-capability-alignment.html"><span class="t">Capability versus alignment</span><span class="d">Isn’t a smarter model a safer one? Why those are two different things, with examples.</span></a>
           <a class="card" href="front-door/study-plan.html"><span class="t">A study plan for AI safety</span><span class="d">Ten weeks for an engineer, with a checklist and the six papers everyone cites.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/ai-papers-2026-field-map/safety.html"><span class="t">2026 papers on AI safety</span><span class="d">77 papers on what goes wrong and what helps, reviewed and ranked, with the ten best.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/technical-ai-safety-field-map/"><span class="t">BlueDot’s Technical AI Safety course</span><span class="d">The whole course explained chapter by chapter, with every reading and exercise.</span></a>
         </div>
-        <h3 class="sub">The rules labs write for their models</h3>
+        <h4>The rules labs write for their models</h4>
         <div class="grid">
+          <a class="card" href="https://idvorkin-ai-tools.github.io/being-right-is-not-enough/"><span class="t">Being right is not enough</span><span class="d">Ten minutes on version 2 of Claude’s constitution: why it asks for an AI with its own judgment that people can still correct.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/claude-constitution-field-map/"><span class="t">Claude’s constitution</span><span class="d">The document that says how Claude should behave: version 2, what changed from version 1, and the 2022 paper it began with.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/constitution-analogies/"><span class="t">Four pictures for Claude’s constitution</span><span class="d">A boat, an interpreter, a circus and a lock with two keys: what each gets right about the main idea, and where it breaks.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/model-spec-field-map/"><span class="t">OpenAI’s Model Spec</span><span class="d">How ChatGPT is meant to behave, with a topic-by-topic comparison to Claude’s constitution.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/instruction-hierarchy-field-map/"><span class="t">Instruction hierarchy</span><span class="d">Whose orders a model should follow when the system, the user and a web page disagree.</span></a>
         </div>
-        <h3 class="sub">Testing models for harm</h3>
+        <h4>Testing models for harm</h4>
         <div class="grid">
           <a class="card" href="https://idvorkin-ai-tools.github.io/red-teaming-ramp-up/"><span class="t">Red teaming models</span><span class="d">A guide for security people moving into attacking and testing AI models.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/harmbench-field-map/"><span class="t">HarmBench</span><span class="d">A standard test of whether attacks can push a model into harm, and what its score hides.</span></a>
           <a class="card" href="bridge-preparedness-reports.html"><span class="t">Preparedness reports compared</span><span class="d">How five labs measure dangerous abilities before a release, side by side.</span></a>
         </div>
-        <h3 class="sub">What could go wrong</h3>
+        <h4>What could go wrong</h4>
         <div class="grid">
           <a class="card" href="https://idvorkin-ai-tools.github.io/misalignment-field-map/"><span class="t">Misalignment</span><span class="d">The evidence on whether models pursue goals we did not mean, and what the sceptics say.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/structural-risk-field-map/"><span class="t">Structural risk</span><span class="d">How AI could shift power and set off races between labs and countries, even when nobody misuses it.</span></a>
           <a class="card" href="bridge-ablations.html"><span class="t">Ablations and “uncensored” models</span><span class="d">How people remove a model’s habit of refusing, and what that says about safety training.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/pain-axis-field-map/"><span class="t">The pain axis</span><span class="d">One paper’s test of whether language models represent harm to themselves.</span></a>
         </div>
-        <h3 class="sub">Privacy</h3>
+        <h4>Privacy</h4>
         <div class="grid">
           <a class="card" href="https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/"><span class="t">Agentic privacy</span><span class="d">What an AI agent may do with what it knows about you, and the problems still open.</span></a>
           <a class="card" href="https://idvorkin-ai-tools.github.io/agentic-privacy-field-map/guide/bridge.html"><span class="t">When an assistant remembers you</span><span class="d">The CIMemories test: does it tell the right things to the right people? Every model leaks.</span></a>
@@ -132,7 +143,7 @@
   </section>
 
   <section class="door" id="ai"><span class="was" id="tab-ai"></span>
-    <h2>How do language models work?</h2>
+    <h3>How AI models work</h3>
     <div class="in">
       <a class="card start" href="https://idvorkin-ai-tools.github.io/micrograd-field-map/"><span class="go">Start here</span><span class="t">micrograd, a tiny neural network</span><span class="d">Karpathy’s first lecture: build the learning step of a neural network from nothing.</span></a>
       <details>
@@ -147,7 +158,7 @@
   </section>
 
   <section class="door" id="evals">
-    <h2>How do I tell if my AI product is any good?</h2>
+    <h3>Testing AI</h3>
     <div class="in">
       <a class="card start" href="https://idvorkin-ai-tools.github.io/llm-judges-field-map/"><span class="go">Start here</span><span class="t">LLM judges</span><span class="d">A short course on using one model to grade another, and when to believe the grade.</span></a>
       <details>
@@ -164,7 +175,7 @@
   </section>
 
   <section class="door" id="agents"><span class="was" id="people"></span><span class="was" id="tab-people"></span><span class="was" id="tools"></span><span class="was" id="tab-tools"></span>
-    <h2>How do people build with coding agents?</h2>
+    <h3>Building with AI agents</h3>
     <div class="in">
       <a class="card start" href="https://idvorkin-ai-tools.github.io/thorsten-ball-field-map/"><span class="go">Start here</span><span class="t">Thorsten Ball</span><span class="d">How a coding agent is built and what working with one is like, from an Amp co-founder.</span></a>
       <details>
@@ -178,8 +189,30 @@
     </div>
   </section>
 
-  <section class="door off" id="life">
-    <h2>What makes a good life?</h2>
+  <section class="door" id="living-with-ai">
+    <h3>Living with AI</h3>
+    <div class="in">
+      <a class="card start" href="https://idvorkin-ai-tools.github.io/ai-and-the-good-life/"><span class="go">Start here</span><span class="t">AI and the good life</span><span class="d">A good answer is not a good month: whether AI leaves people better off, in a short version and thirteen parts.</span></a>
+      <details>
+        <summary>More</summary>
+        <div class="grid">
+          <a class="card" href="https://idvorkin-ai-tools.github.io/flourishing-field-map/"><span class="t">AI for flourishing</span><span class="d">Does using AI leave people better off? The tests and studies so far.</span></a>
+          <a class="card" href="https://idvorkin-how-long-since-ai.surge.sh/"><span class="t">How long since AI?</span><span class="d">How many months ago each big model, coding tool and image maker came out, and where the gains come from.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/"><span class="t">Posts that explain themselves</span><span class="d">Two AI agents haggle over a version of a blog post for each made-up reader. See what they got.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/gutter-model-playground/"><span class="t">Gutter model playground</span><span class="d">One cartoon scene drawn by many image models, with what each picture cost.</span></a>
+          <a class="card" href="https://idvorkin-ai-tools.github.io/larry-voice-samples/"><span class="t">Larry voice catalog</span><span class="d">Computer voices reading the same line, side by side.</span></a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="part">
+  <h2>Life</h2>
+
+  <section class="door off" id="mind"><span class="was" id="life"></span>
+    <h3>Mind and feelings</h3>
     <div class="in">
       <a class="card off start" href="https://idvorkin-ai-tools.github.io/happiness-field-map/"><span class="go">Start here</span><span class="t">Trying to measure happiness</span><span class="d">Four kinds of happiness, how each is measured, and a self-check that stays in your browser.</span></a>
       <details>
@@ -190,68 +223,119 @@
           <a class="card off" href="https://idvorkin-ai-tools.github.io/arthur-brooks-field-map/"><span class="t">Arthur Brooks</span><span class="d">The science of getting happier, one page per idea.</span></a>
           <a class="card off" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/science-of-awe.html"><span class="t">The science of awe</span><span class="d">What awe is, what the studies do and do not show, and where to find more of it.</span></a>
           <a class="card off" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/flow-state.html"><span class="t">Flow</span><span class="d">Why hours vanish when a task is just hard enough, and how to get there more often.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/compassion-emptiness-field-map/"><span class="t">Compassion and emptiness</span><span class="d">Bhikkhu Anālayo’s meditation book, chapter by chapter, with how to practise it.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/man-in-the-arena/"><span class="t">The Man in the Arena</span><span class="d">Roosevelt’s famous paragraph put back inside the speech it came from.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/flourishing-field-map/"><span class="t">AI for flourishing</span><span class="d">Does using AI leave people better off? The tests and studies so far.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/ai-and-the-good-life/"><span class="t">AI and the good life</span><span class="d">A good answer is not a good month: whether AI leaves people better off, in a short version and thirteen parts.</span></a>
+          <a class="card off" href="https://idvork.in/staying-afloat"><span class="t">Staying afloat</span><span class="d">Stress is the water: add balloons and weights and see when you sink.</span></a>
         </div>
       </details>
     </div>
   </section>
 
-  <section class="door off" id="world"><span class="was" id="learning"></span><span class="was" id="tab-learning"></span><span class="was" id="tab-world"></span>
-    <h2>How does this part of the world work?</h2>
+  <section class="door off" id="meaning">
+    <h3>Meaning, faith and aging</h3>
     <div class="in">
-      <a class="card off start" href="https://idvorkin-ai-tools.github.io/robert-moses-atlas/"><span class="go">Start here</span><span class="t">Robert Moses atlas</span><span class="d">Drag through 44 years and watch one man’s roads and bridges change New York.</span></a>
+      <a class="card off start" href="https://idvorkin-ai-tools.github.io/man-in-the-arena/"><span class="go">Start here</span><span class="t">The Man in the Arena</span><span class="d">Roosevelt’s famous paragraph put back inside the speech it came from.</span></a>
       <details>
         <summary>More</summary>
         <div class="grid">
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/hierarchy-of-money-field-map/"><span class="t">The hierarchy of money</span><span class="d">A village story that explains bank money, reserves and fiat.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/guideway-field-map/"><span class="t">Rails, ropes and rack</span><span class="d">How gondolas, funiculars, cable cars and fast trains work, and where to ride them.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/quantum-computing-field-map/"><span class="t">Quantum computing</span><span class="d">What these machines could do, why errors are the hard part, and who is building them.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/voice-care-explainer/"><span class="t">Give a tired voice a straw</span><span class="d">What to do when talking all day tires your voice: a five-minute exercise with a guide tone.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/index.html#performers"><span class="t">The performer’s world</span><span class="d">Nine essays on how magic, juggling, clowns, the circus, mime, puppets and street shows began.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/index.html#nordics"><span class="t">How the Nordics work</span><span class="d">Essays on high trust, oil money, soft prisons and high prices, and on the colonies they had.</span></a>
+          <a class="card off" href="https://idvorkin-ai-tools.github.io/compassion-emptiness-field-map/"><span class="t">Compassion and emptiness</span><span class="d">Bhikkhu Anālayo’s meditation book, chapter by chapter, with how to practise it.</span></a>
+          <a class="card off" href="https://religion-evolution-explorer.surge.sh/"><span class="t">Religion evolution explorer</span><span class="d">A family tree of Judaism, Christianity and Islam, with the date each branch split off.</span></a>
           <a class="card off" href="https://idvorkin-ai-tools.github.io/baptist-explainer/"><span class="t">Your first Baptist service</span><span class="d">What happens, what a guest does, and how Baptists differ from other churches.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/"><span class="t">Scandinavia 2026</span><span class="d">A family trip guide to five countries, city by city, with every essay listed.</span></a>
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/sw-job-title-family-tree-explainer/"><span class="t">Where did your job title come from?</span><span class="d">A family tree of 104 software job titles you can fold and trace back to the 1940s.</span></a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="door off" id="habits">
+    <h3>Habits and decisions</h3>
+    <div class="in">
+      <a class="card off" href="https://activation-energy-game.surge.sh"><span class="t">Activation-energy games</span><span class="d">Short games about willpower, choices, and why starting is the hard part.</span></a>
+    </div>
+  </section>
+
+  <section class="door off" id="body">
+    <h3>Body and health</h3>
+    <div class="in">
+      <a class="card off" href="https://idvorkin-ai-tools.github.io/voice-care-explainer/"><span class="t">Give a tired voice a straw</span><span class="d">What to do when talking all day tires your voice: a five-minute exercise with a guide tone.</span></a>
+    </div>
+  </section>
+
+  <section class="door off" id="family">
+    <h3>Family and people</h3>
+    <div class="in">
+      <p class="none">No explainer yet. Igor writes about this on <a href="https://idvork.in" target="_blank" rel="noopener">his blog</a>.</p>
+    </div>
+  </section>
+
+  <section class="door off" id="money">
+    <h3>Money</h3>
+    <div class="in">
+      <a class="card off start" href="https://idvorkin-ai-tools.github.io/hierarchy-of-money-field-map/"><span class="go">Start here</span><span class="t">The hierarchy of money</span><span class="d">A village story that explains bank money, reserves and fiat.</span></a>
+      <details open>
+        <summary>More</summary>
+        <div class="grid">
           <a class="card off" href="https://idvorkin-ai-tools.github.io/cap-gains-explainer/"><span class="t">Sell now or sell later</span><span class="d">A calculator for US capital-gains tax: a working year against a year with no wages.</span></a>
         </div>
       </details>
     </div>
   </section>
 
-  <section class="door off" id="making">
-    <h2>Making things at home</h2>
+  <section class="door off" id="trips">
+    <h3>My life and trips</h3>
     <div class="in">
-      <a class="card off start" href="https://idvorkin-ai-tools.github.io/3d-printing-field-map/"><span class="go">Start here</span><span class="t">3D printing</span><span class="d">From a file to a finished print, with a drawing of each failure and its fix.</span></a>
-      <details open>
-        <summary>More</summary>
-        <div class="grid">
-          <a class="card off" href="https://idvorkin-ai-tools.github.io/filament-field-map/"><span class="t">3D printing filaments</span><span class="d">Which plastic to use for a figure, a hook, a bendy thing or a hot car.</span></a>
-        </div>
-      </details>
+      <a class="card off" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/"><span class="t">Scandinavia 2026</span><span class="d">A family trip guide to five countries, city by city, with every essay listed.</span></a>
     </div>
   </section>
 
-  <section class="door pink" id="toys"><span class="was" id="viz"></span><span class="was" id="tab-viz"></span><span class="was" id="tab-toys"></span>
-    <h2>Things to play with</h2>
+  </div>
+
+  <div class="part">
+  <h2>Work and world</h2>
+
+  <section class="door pink" id="work">
+    <h3>Work and leading</h3>
     <div class="in">
-      <a class="card pink start" href="https://activation-energy-game.surge.sh"><span class="go">Start here</span><span class="t">Activation-energy games</span><span class="d">Short games about willpower, choices, and why starting is the hard part.</span></a>
+      <a class="card pink" href="https://idvorkin-ai-tools.github.io/sw-job-title-family-tree-explainer/"><span class="t">Where did your job title come from?</span><span class="d">A family tree of 104 software job titles you can fold and trace back to the 1940s.</span></a>
+    </div>
+  </section>
+
+  <section class="door pink" id="software">
+    <h3>Software and tools</h3>
+    <div class="in">
+      <a class="card pink" href="https://monitor-explorer.surge.sh/"><span class="t">Monitor size explainer</span><span class="d">Shape, height and sharpness: the three numbers to compare when the box says 34 inches or 4K.</span></a>
+    </div>
+  </section>
+
+  <section class="door pink" id="making"><span class="was" id="toys"></span><span class="was" id="viz"></span><span class="was" id="tab-viz"></span><span class="was" id="tab-toys"></span>
+    <h3>Making and performing</h3>
+    <div class="in">
+      <a class="card pink start" href="https://idvorkin-ai-tools.github.io/3d-printing-field-map/"><span class="go">Start here</span><span class="t">3D printing</span><span class="d">From a file to a finished print, with a drawing of each failure and its fix.</span></a>
       <details>
         <summary>More</summary>
         <div class="grid">
-          <a class="card pink" href="https://idvork.in/staying-afloat"><span class="t">Staying afloat</span><span class="d">Stress is the water: add balloons and weights and see when you sink.</span></a>
-          <a class="card pink" href="https://idvorkin-ai-tools.github.io/posts-that-explain-themselves/"><span class="t">Posts that explain themselves</span><span class="d">Two AI agents haggle over a version of a blog post for each made-up reader. See what they got.</span></a>
+          <a class="card pink" href="https://idvorkin-ai-tools.github.io/filament-field-map/"><span class="t">3D printing filaments</span><span class="d">Which plastic to use for a figure, a hook, a bendy thing or a hot car.</span></a>
+          <a class="card pink" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/index.html#performers"><span class="t">The performer’s world</span><span class="d">Nine essays on how magic, juggling, clowns, the circus, mime, puppets and street shows began.</span></a>
           <a class="card pink" href="https://idvorkin-ai-tools.github.io/quack-track/"><span class="t">Quack Track</span><span class="d">Leave a tagged rubber duck on a car and watch its journey grow on a map.</span></a>
           <a class="card pink" href="https://idvorkin-ai-tools.github.io/larry-carols-on-the-pier/"><span class="t">Larry’s carols on the pier</span><span class="d">A raccoon conducts a 3D brass band. Strike it up and it plays you Christmas carols.</span></a>
-          <a class="card pink" href="https://idvorkin-ai-tools.github.io/gutter-model-playground/"><span class="t">Gutter model playground</span><span class="d">One cartoon scene drawn by many image models, with what each picture cost.</span></a>
-          <a class="card pink" href="https://idvorkin-ai-tools.github.io/larry-voice-samples/"><span class="t">Larry voice catalog</span><span class="d">Computer voices reading the same line, side by side.</span></a>
         </div>
       </details>
     </div>
   </section>
 
+  <section class="door pink" id="world"><span class="was" id="learning"></span><span class="was" id="tab-learning"></span><span class="was" id="tab-world"></span>
+    <h3>How the world works</h3>
+    <div class="in">
+      <a class="card pink start" href="https://idvorkin-ai-tools.github.io/robert-moses-atlas/"><span class="go">Start here</span><span class="t">Robert Moses atlas</span><span class="d">Drag through 44 years and watch one man’s roads and bridges change New York.</span></a>
+      <details>
+        <summary>More</summary>
+        <div class="grid">
+          <a class="card pink" href="https://idvorkin-ai-tools.github.io/guideway-field-map/"><span class="t">Rails, ropes and rack</span><span class="d">How gondolas, funiculars, cable cars and fast trains work, and where to ride them.</span></a>
+          <a class="card pink" href="https://idvorkin-ai-tools.github.io/quantum-computing-field-map/"><span class="t">Quantum computing</span><span class="d">What these machines could do, why errors are the hard part, and who is building them.</span></a>
+          <a class="card pink" href="https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/index.html#nordics"><span class="t">How the Nordics work</span><span class="d">Essays on high trust, oil money, soft prisons and high prices, and on the colonies they had.</span></a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  </div>
   <section id="page-hits" hidden>
     <h2>Pages inside the sites</h2>
     <ul></ul>
@@ -259,19 +343,21 @@
 </main>
 <footer>How these are made: <a href="kinds.html">kinds of explainer</a> · <a href="strategies.html">production strategies</a> · <a href="https://github.com/idvorkin-ai-tools" target="_blank" rel="noopener">every site’s source</a> · <a href="https://github.com/idvorkin-ai-tools/idvorkin-ai-tools.github.io">this page’s source</a></footer>
 <script>
-// Doors: each question shows its "start here" card; the rest sit in a
+// Doors: each subject shows its "start here" card; the rest sit in a
 // <details>. Without JS they still open and close, and links to #ids work.
+// A subject with one card or none has no <details>.
 (function () {
-  var doors = Array.prototype.slice.call(document.querySelectorAll(".door"));
-  doors.forEach(function (d) {
-    d.querySelector("summary").textContent = d.querySelectorAll("details .card").length + " more";
+  var folds = Array.prototype.slice.call(document.querySelectorAll(".door details"));
+  folds.forEach(function (f) {
+    f.querySelector("summary").textContent = f.querySelectorAll(".card").length + " more";
   });
   // A link to a door, or to one of the old group ids inside it, opens it.
   function openHash() {
     var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     var d = el && el.closest(".door");
     if (!d) return;
-    d.querySelector("details").open = true;
+    var f = d.querySelector("details");
+    if (f) f.open = true;
     d.scrollIntoView();
   }
   window.addEventListener("hashchange", openHash);
@@ -345,24 +431,24 @@
     main.classList.toggle("searching", !!words.length);
     if (!words.length) {
       status.textContent = "";
-      if (wasOpen) doors.forEach(function (d, i) { d.querySelector("details").open = wasOpen[i]; });
+      if (wasOpen) folds.forEach(function (f, i) { f.open = wasOpen[i]; });
       wasOpen = null;
       return;
     }
-    if (!wasOpen) wasOpen = doors.map(function (d) { return d.querySelector("details").open; });
+    if (!wasOpen) wasOpen = folds.map(function (f) { return f.open; });
     var n = 0;
     cards.forEach(function (c) {
       var ok = all(c.text);
       c.el.classList.toggle("nohit", !ok);
       if (ok) n++;
     });
-    document.querySelectorAll(".door, .door details, .door .grid").forEach(function (b) {
+    document.querySelectorAll(".part, .door, .door details, .door .grid").forEach(function (b) {
       b.classList.toggle("nohit", !b.querySelector(".card:not(.nohit)"));
     });
-    document.querySelectorAll(".door h3.sub").forEach(function (h) {
+    document.querySelectorAll(".door h4").forEach(function (h) {
       h.classList.toggle("nohit", h.nextElementSibling.classList.contains("nohit"));
     });
-    doors.forEach(function (d) { d.querySelector("details").open = true; });
+    folds.forEach(function (f) { f.open = true; });
     var found = [];
     if (pages) {
       found = pages.filter(function (p) { return all(p.text); });

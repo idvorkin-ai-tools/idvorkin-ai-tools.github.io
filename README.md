@@ -2,6 +2,8 @@
 
 The org front page: a hand-picked index of the explainers, field maps and interactives on GitHub Pages under this org. Not every live Pages site is listed.
 
+Cards sit under 16 subjects in three groups, chosen to match those planned for the [blog](https://idvork.in), so keep the names the same in both places. A card goes under one subject. Links from elsewhere point at the subjects' ids, old ones included (`class="was"`), so keep those too.
+
 Live: https://idvorkin-ai-tools.github.io/
 
 ## One-page explainers
