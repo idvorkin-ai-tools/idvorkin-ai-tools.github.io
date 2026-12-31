@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What works on a locked Mac</title>
+<meta name="description" content="Signing, installing and testing apps on a Mac that is locked, closed or in dark wake: what works, what needs a person, why, the dated proof, and what is untried." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{color-scheme:dark;--paper:#0e0f12;--panel:#15171c;--ink:#e6e3da;--ink-dim:#a09d93;--line:#2a2d35;--line-soft:#1e2027;--def:#5fd3e6;--ok:#7fd49a;--no:#f28b82;--q:#f0b34a}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55}
+  a{color:var(--def);text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--def);outline-offset:3px}
+  code{font-family:'IBM Plex Mono',monospace;font-size:.92em;overflow-wrap:anywhere}
+  .bar{position:sticky;top:0;background:rgba(14,15,18,.94);border-bottom:1px solid var(--line);z-index:5}
+  .bar-in{max-width:1180px;margin:0 auto;padding:12px 20px;font-family:'IBM Plex Mono',monospace;font-size:12px}
+  .bar a{color:var(--ink-dim);text-decoration:none}
+  .bar a:hover{color:var(--ink)}
+  main{max-width:1180px;margin:0 auto;padding:44px 20px 24px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+  .lead{font-size:18px;max-width:720px;margin:0 0 12px}
+  .meta{color:var(--ink-dim);font-size:14.5px;max-width:720px;margin:0}
+  h2{font-size:24px;line-height:1.25;margin:52px 0 8px;letter-spacing:-.01em}
+  h2 + p{max-width:720px;margin:0 0 18px}
+  .states,.needs{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
+  .states li,.needs li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+  .states svg{display:block;width:100%;max-width:230px;height:auto;margin:0 auto 12px}
+  .states h3,.needs h3{font-size:18px;margin:0 0 4px}
+  .states p,.needs p{margin:0;font-size:15px;color:var(--ink-dim)}
+  .states p + p{margin-top:8px}
+  .states p b{color:var(--ink);font-weight:600}
+  .note{max-width:720px;font-size:15px;color:var(--ink-dim);margin:16px 0 0}
+  table{width:100%;border-collapse:collapse;text-align:left}
+  th,td{vertical-align:top;font-weight:400}
+  thead th{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);padding:8px 10px;border-bottom:1px solid var(--line)}
+  .g th{font-size:18px;font-weight:600;padding:26px 10px 8px;border-bottom:1px solid var(--line)}
+  tbody tr:not(.g)>*{padding:16px 10px;border-bottom:1px solid var(--line)}
+  tr[id]{scroll-margin-top:60px}
+  .j{display:block;font-weight:600;font-size:16px;line-height:1.35}
+  .s{display:block;font-size:14px;line-height:1.45;color:var(--ink-dim);margin-top:2px}
+  .w{display:block;font-size:14px;line-height:1.5;margin-top:8px}
+  .w>b{color:var(--ink-dim);font-weight:600}
+  .mk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;border:1px solid var(--c);border-radius:8px;padding:10px 4px;background:color-mix(in srgb,var(--c) 9%,transparent)}
+  .mk svg{width:24px;height:24px;color:var(--c)}
+  .mk b{font-size:13.5px;line-height:1.2;font-weight:600}
+  .mk i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.3;color:var(--ink-dim)}
+  .ok{--c:var(--ok)}.no{--c:var(--no)}.part,.q{--c:var(--q)}
+  .q .mk{border-style:dashed;background:none}
+  .p p{margin:0 0 8px;font-size:14px;line-height:1.5}
+  .p p:last-child{margin:0}
+  .k{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;margin-right:7px;color:var(--ink-dim)}
+  .k.tried{color:var(--ok)}.k.record{color:var(--def)}.k.untried,.k.limit{color:var(--q)}
+  .key{display:grid;gap:4px;font-size:14.5px;max-width:720px;margin:0 0 14px;padding:0;list-style:none}
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+  pre i{font-style:normal;color:var(--ink-dim)}
+  footer{max-width:1180px;margin:0 auto;padding:20px 20px 72px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-dim)}
+  @media(min-width:700px){.states{grid-template-columns:repeat(3,minmax(0,1fr))}.needs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:960px){
+    col.a{width:32%}col.b{width:10%}
+    thead th:nth-child(n+2):nth-child(-n+4){text-align:center}
+    tbody tr:not(.g)>.c{padding-left:5px;padding-right:5px}
+  }
+  @media(max-width:959px){
+    table,tbody{display:block}
+    thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .g th{display:block}
+    .g{display:block}
+    tbody tr:not(.g){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+    tbody tr:not(.g)>*{padding:0;border:0}
+    tbody tr:not(.g)>th,tbody tr:not(.g)>.p{grid-column:1/-1}
+    .g th{padding:24px 0 8px}
+    .c::before{content:attr(data-l);display:block;text-align:center;font-size:12.5px;color:var(--ink-dim);margin-bottom:4px}
+    .c{display:flex;flex-direction:column}
+    .mk{flex:1}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-part" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24"><path d="M8 9a4 4 0 1 1 6 3.4c-1.4.8-2 1.5-2 2.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.5" fill="currentColor"/></symbol>
+</svg>
+<header class="bar"><div class="bar-in"><a href="./">← All explainers</a></div></header>
+<main>
+  <h1>What works on a locked Mac</h1>
+  <p class="lead">Signing apps and testing them in the simulator work while the Mac is locked with its lid closed, and an app was installed on an iPhone from a locked Mac. One build must never run locked: an iPhone build that uses Xcode’s Apple ID instead of the App Store Connect key.</p>
+  <p class="meta">Tried on one MacBook Pro on December 31, 2026. Every try ran with the Mac locked and its lid closed at the same time.</p>
+
+  <h2 id="states">Three states that get mixed up</h2>
+  <p>They often happen together, but each one stops different things.</p>
+  <ul class="states">
+    <li>
+      <svg viewBox="0 0 230 130" role="img" aria-label="An open laptop with a padlock on its lit screen"><rect x="50" y="12" width="130" height="86" rx="6" fill="#1b2a2f" stroke="#5fd3e6" stroke-width="2"/><path d="M32 104h166l10 12H22z" fill="#2a2d35" stroke="#a09d93" stroke-width="1.5"/><rect x="99" y="52" width="32" height="26" rx="4" fill="#5fd3e6"/><path d="M105 52v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#5fd3e6" stroke-width="4"/></svg>
+      <h3>Locked</h3>
+      <p>The Mac asks for a password. Programs keep running behind it.</p>
+      <p><b>Stops:</b> Xcode’s Apple ID, and anything a person must approve or see in front.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 230 130" role="img" aria-label="A closed laptop with a crossed-out microphone above it"><path d="M28 96h174v8a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8z" fill="#2a2d35" stroke="#a09d93" stroke-width="1.5"/><path d="M28 94h174" stroke="#a09d93" stroke-width="3"/><rect x="106" y="18" width="18" height="32" rx="9" fill="none" stroke="#e6e3da" stroke-width="2.5"/><path d="M98 40a17 17 0 0 0 34 0M115 57v12M105 69h20" fill="none" stroke="#e6e3da" stroke-width="2.5" stroke-linecap="round"/><path d="M90 16l50 56" stroke="#f28b82" stroke-width="4" stroke-linecap="round"/></svg>
+      <h3>Lid closed</h3>
+      <p>The built-in microphone is cut off in hardware.</p>
+      <p><b>Stops:</b> only that microphone, as far as we found.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 230 130" role="img" aria-label="Four labels: processor and network are on, graphics and sound are off"><g font-family="IBM Plex Mono,monospace" font-size="11.5" text-anchor="middle"><g fill="none" stroke="#7fd49a" stroke-width="2"><rect x="10" y="16" width="100" height="42" rx="6"/><rect x="120" y="16" width="100" height="42" rx="6"/></g><g fill="none" stroke="#f28b82" stroke-width="2" stroke-dasharray="5 4"><rect x="10" y="70" width="100" height="42" rx="6"/><rect x="120" y="70" width="100" height="42" rx="6"/></g><g fill="#e6e3da"><text x="60" y="42">processor</text><text x="170" y="42">network</text></g><g fill="#a09d93"><text x="60" y="96">graphics off</text><text x="170" y="96">sound off</text></g></g></svg>
+      <h3>Dark wake</h3>
+      <p>The Mac keeps working with its graphics and sound off. With the lid closed and work running, it drops into this by itself.</p>
+      <p><b>Stops:</b> every microphone we tried.</p>
+    </li>
+  </ul>
+  <p class="note">“Fully awake” on this page means macOS lists graphics and sound as on. The Mac can be fully awake and still locked and closed. Full sleep is different again: no work runs. A closed Mac can fall fully asleep even when it is plugged in.</p>
+
+  <h2 id="table">What works, and how we know</h2>
+  <p>Read one column at a time. The lock and the lid were always tried together, so a tick under both means it worked with both at once.</p>
+  <ul class="key">
+    <li><b class="k tried">Tried</b>We ran it and read the state of the Mac before and after.</li>
+    <li><b class="k record">Record</b>It happened earlier and a log, report or issue says so.</li>
+    <li><b class="k untried">Untried</b>Nobody has shown it either way.</li>
+  </ul>
+  <table>
+    <colgroup><col class="a" /><col class="b" /><col class="b" /><col class="b" /><col /></colgroup>
+      <thead><tr><th scope="col">Job</th><th scope="col">Locked</th><th scope="col">Lid closed</th><th scope="col">Dark wake</th><th scope="col">Proof</th></tr></thead>
+      <tbody>
+      <tr class="g"><th colspan="5" scope="colgroup">Signing</th></tr>
+      <tr id="mac-cert">
+        <th scope="row"><span class="j">Sign a Mac app with the certificate</span><span class="s">The Apple Development certificate, in the login keychain. No App Store Connect key.</span><span class="w"><b>Why</b> The lock does not close a login keychain that is set to stay open, so <code>codesign</code> can still use the certificate.</span></th>
+        <td data-l="Locked" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Lid closed" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Dark wake" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, in dark wake: 3 of 3 signed, no password asked. The signature was valid and the app ran.</p></td>
+      </tr>
+      <tr id="key">
+        <th scope="row"><span class="j">Sign an iPhone app with the key</span><span class="s">The App Store Connect key, a file that stands in for Xcode’s Apple ID. The certificate still does the signing.</span><span class="w"><b>Why</b> The build proves who it is with the key, so it does not need the Apple ID that a locked Mac refuses to hand over.</span></th>
+        <td data-l="Locked" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Lid closed" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Dark wake" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>record</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, fully awake: archive and export both finished, the signature was valid, and no provisioning profile changed.</p><p><b class="k record">Record</b>December 30, in dark wake: two apps signed at once, four rounds out of four.</p><p><b class="k untried">Untried</b>A locked build that registers a new device or a new capability.</p></td>
+      </tr>
+      <tr id="apple-id">
+        <th scope="row"><span class="j">Sign an iPhone app without the key</span><span class="s">Through the Apple ID signed in to Xcode, letting Xcode update provisioning.</span><span class="w"><b>Why</b> Xcode has to read its login from a keychain that macOS closes with the lock. The read is refused (error -25308), and Xcode then forgets the Apple ID.</span></th>
+        <td data-l="Locked" class="c no"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-no"/></svg><b>Never</b><i>record</i></span></td>
+        <td data-l="Lid closed" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Dark wake" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k record">Record</b>October 12: a build ran minutes after the screen locked, and Xcode lost the Apple ID (<a href="https://github.com/idvorkin/bug-kit/issues/53">BugKit issue 53</a>). On December 13 someone else reported there that it happened on their Mac 3 times out of 3.</p><p><b class="k untried">Untried</b>Left alone on purpose, because a try can cost the sign-in.</p></td>
+      </tr>
+      <tr id="keychain">
+        <th scope="row"><span class="j">Keep the login keychain open</span><span class="s">What the certificate depends on.</span><span class="w"><b>Why</b> This holds for a keychain set never to close on a timer or on sleep. One set to close would stop signing; <a href="https://support.apple.com/guide/keychain-access/mac-keychain-password-kyca1242/mac">Apple describes both settings</a>.</span></th>
+        <td data-l="Locked" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Stays open</b><i>tried</i></span></td>
+        <td data-l="Lid closed" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Stays open</b><i>tried</i></span></td>
+        <td data-l="Dark wake" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Stays open</b><i>tried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31: after hours locked, with sleep in between, signing still asked for nothing.</p></td>
+      </tr>
+      </tbody>
+      <tbody>
+      <tr class="g"><th colspan="5" scope="colgroup">Installing</th></tr>
+      <tr id="install">
+        <th scope="row"><span class="j">Build and install on an iPhone</span><span class="s">With the key, from a locked Mac.</span><span class="w"><b>Why</b> The signing part is explained above. A locked iPhone took the app too; it only refused to open it until it was unlocked.</span></th>
+        <td data-l="Locked" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>record</i></span></td>
+        <td data-l="Lid closed" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>not read</i></span></td>
+        <td data-l="Dark wake" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k record">Record</b>December 30, fully awake: an app was built and installed on an iPhone that was locked as well. Nobody read the lid at that minute.</p><p><b class="k limit">Limit</b>A locked iPhone or iPad can still stop a build. On October 12 Xcode timed out waiting for a locked iPad (<a href="https://github.com/idvorkin/bug-kit/issues/51">BugKit issue 51</a>). Why one works and the other times out is not known.</p><p><b class="k untried">Untried</b>An install on an iPad from a locked Mac.</p></td>
+      </tr>
+      </tbody>
+      <tbody>
+      <tr class="g"><th colspan="5" scope="colgroup">Testing</th></tr>
+      <tr id="sim-ui">
+        <th scope="row"><span class="j">Interface tests in the simulator</span><span class="s">Taps and screens in a simulated iPhone.</span><span class="w"><b>Why</b> Nothing in these runs needed the Mac’s own screen.</span></th>
+        <td data-l="Locked" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Lid closed" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Dark wake" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>record</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, fully awake: 2 of 2 runs of one small test passed.</p><p><b class="k record">Record</b>December 31: 285 tests in four groups, all passed. The power log shows dark wake during every group.</p></td>
+      </tr>
+      <tr id="sim-mic">
+        <th scope="row"><span class="j">A microphone in the simulator</span><span class="s">Using a USB microphone, the Mac’s default input.</span><span class="w"><b>Why</b> The simulator listens through the Mac’s own input, so we expect it to need the Mac’s sound system on.</span></th>
+        <td data-l="Locked" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Lid closed" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Dark wake" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, fully awake: 3 of 3 heard the room, at -65 to -67 dB.</p><p><b class="k untried">Untried</b>A planned try in dark wake. One earlier silent run fell inside a dark spell. That fits, but it is not proof.</p></td>
+      </tr>
+      <tr id="usb-mic">
+        <th scope="row"><span class="j">A USB microphone on the Mac</span><span class="w"><b>Why</b> Dark wake turns the sound system off. The lock does not.</span></th>
+        <td data-l="Locked" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Lid closed" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
+        <td data-l="Dark wake" class="c no"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-no"/></svg><b>No</b><i>tried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, in dark wake: it would not start. A minute later, once the Mac was woken but still locked: it heard the room at about -65 dB.</p><p><b class="k untried">Untried</b>A second USB microphone.</p></td>
+      </tr>
+      <tr id="built-in-mic">
+        <th scope="row"><span class="j">The Mac’s built-in microphone</span><span class="w"><b>Why</b> <a href="https://support.apple.com/guide/security/hardware-microphone-disconnect-secbbd20b00b/web">Apple says</a> its laptops disconnect this microphone in hardware whenever the lid is closed, and no software can turn it back on.</span></th>
+        <td data-l="Locked" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Lid closed" class="c no"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-no"/></svg><b>No</b><i>tried</i></span></td>
+        <td data-l="Dark wake" class="c no"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-no"/></svg><b>No</b><i>tried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, lid closed. In dark wake: no sound data at all. Fully awake: data came, and every reading was silence, while the USB microphone could hear.</p><p><b class="k untried">Untried</b>Locked with the lid open. Someone has to open the lid for that.</p></td>
+      </tr>
+      <tr id="mac-window">
+        <th scope="row"><span class="j">A Mac app that tests its own window</span><span class="s">The app draws and presses its own buttons.</span><span class="w"><b>Why</b> The login window stays in front, so the app never becomes the active one. The lock is the likely cause; it was not separated from the lid.</span></th>
+        <td data-l="Locked" class="c part"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-part"/></svg><b>Partly</b><i>tried</i></span></td>
+        <td data-l="Lid closed" class="c part"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-part"/></svg><b>Partly</b><i>tried</i></span></td>
+        <td data-l="Dark wake" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, fully awake: the window opened, drew its picture, and its button and text field worked when called directly. Simulated clicks and typing did nothing.</p></td>
+      </tr>
+      <tr id="mac-ui-tool">
+        <th scope="row"><span class="j">Apple’s UI test tool on a Mac app</span><span class="s">XCUITest, driving the app from outside.</span><span class="w"><b>Why</b> It needs macOS’s Automation Mode, and turning that on asks for a password.</span></th>
+        <td data-l="Locked" class="c no"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-no"/></svg><b>Needs a person</b><i>settings only</i></span></td>
+        <td data-l="Lid closed" class="c no"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-no"/></svg><b>Needs a person</b><i>settings only</i></span></td>
+        <td data-l="Dark wake" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k settings">Settings</b>December 31: only the setting was read, with <code>automationmodetool</code>, which says whether the mode needs a person to approve it.</p><p><b class="k untried">Untried</b>The tests themselves, so that no password window opened behind the lock.</p></td>
+      </tr>
+      </tbody>
+      <tbody>
+      <tr class="g"><th colspan="5" scope="colgroup">After a restart</th></tr>
+      <tr id="restart">
+        <th scope="row"><span class="j">Anything, before the first login</span><span class="w"><b>Why</b> With FileVault on and automatic login off, the disk and the login keychain open only when someone logs in. So we expect nothing to work.</span></th>
+        <td data-l="Locked" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Lid closed" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Dark wake" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k untried">Untried</b>A restart. Left alone on purpose.</p></td>
+      </tr>
+      </tbody>
+  </table>
+
+  <h2 id="needs">When someone has to do something</h2>
+  <ul class="needs">
+    <li><h3>Unlock the Mac</h3><p>For a build through Xcode’s Apple ID, for anything that asks for a password or permission, for Apple’s UI test tool on a Mac app, and for a Mac app that must be in front.</p></li>
+    <li><h3>Open the lid</h3><p>Only for the built-in microphone. Whether it then hears while the Mac is locked is untried.</p></li>
+    <li><h3>Wake the Mac fully</h3><p>For any microphone. No person is needed: <code>caffeinate -u -t 9</code> did it from a script while the Mac stayed locked. Keep it out of full sleep for everything else.</p></li>
+    <li><h3>Log in after a restart</h3><p>Expected for everything when FileVault is on. Untried.</p></li>
+  </ul>
+
+  <h2 id="check">Check which state a Mac is in</h2>
+  <p>Read all three before blaming the lock.</p>
+<pre><i># Locked: prints a line with Yes when it is</i>
+ioreg -n Root -d1 | grep CGSSessionScreenIsLocked
+<i># Lid closed: Yes or No</i>
+ioreg -r -k AppleClamshellState -d1 | grep AppleClamshellState
+<i># Dark wake: lists CPU and Network, without Graphics and Audio</i>
+pmset -g systemstate</pre>
+</main>
+<footer>Written December 31, 2026. A line changes only when a new try or a document from Apple proves it.</footer>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" data-repo="idvorkin-ai-tools/idvorkin-ai-tools.github.io" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>
