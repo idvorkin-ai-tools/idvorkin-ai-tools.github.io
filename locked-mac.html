@@ -89,7 +89,7 @@
 <main>
   <h1>What works on a locked Mac</h1>
   <p class="lead">Signing apps and testing them in the simulator work while the Mac is locked with its lid closed, and an app was installed on an iPhone from a locked Mac. One build must never run locked: an iPhone build that uses Xcode’s Apple ID instead of the App Store Connect key.</p>
-  <p class="meta">Tried on one MacBook Pro on December 31, 2026. Every try ran with the Mac locked and its lid closed at the same time.</p>
+  <p class="meta">Tried on one MacBook Pro on December 31, 2026 and January 1, 2027. Every try ran with the Mac locked and its lid closed at the same time.</p>
 
   <h2 id="states">Three states that get mixed up</h2>
   <p>They often happen together, but each one stops different things.</p>
@@ -176,11 +176,11 @@
         <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, fully awake: 2 of 2 runs of one small test passed.</p><p><b class="k record">Record</b>December 31: 285 tests in four groups, all passed. The power log shows dark wake during every group.</p></td>
       </tr>
       <tr id="sim-mic">
-        <th scope="row"><span class="j">A microphone in the simulator</span><span class="s">Using a USB microphone, the Mac’s default input.</span><span class="w"><b>Why</b> The simulator listens through the Mac’s own input, so we expect it to need the Mac’s sound system on.</span></th>
+        <th scope="row"><span class="j">A microphone in the simulator</span><span class="s">Using a USB microphone, the Mac’s default input.</span><span class="w"><b>Why</b> The simulator listens through the Mac’s own input, and dark wake turns the Mac’s sound system off.</span></th>
         <td data-l="Locked" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
         <td data-l="Lid closed" class="c ok"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ok"/></svg><b>Works</b><i>tried</i></span></td>
-        <td data-l="Dark wake" class="c q"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-q"/></svg><b>Not checked</b><i>untried</i></span></td>
-        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, fully awake: 3 of 3 heard the room, at -65 to -67 dB.</p><p><b class="k untried">Untried</b>A planned try in dark wake. One earlier silent run fell inside a dark spell. That fits, but it is not proof.</p></td>
+        <td data-l="Dark wake" class="c no"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-no"/></svg><b>No</b><i>tried</i></span></td>
+        <td data-l="Proof" class="p"><p><b class="k tried">Tried</b>December 31, fully awake: 3 of 3 heard the room, at -65 to -67 dB.</p><p><b class="k tried">Tried</b>January 1, in dark wake: it did not open at all, 2 of 2 tries. Seconds later, once the Mac was woken but still locked and closed: it opened and heard sound.</p><p><b class="k limit">Limit</b>With the lid closed, a wake may last only about 10 seconds, so a longer test can lose its sound halfway.</p><p><b class="k untried">Untried</b>Dark wake with the lid open.</p></td>
       </tr>
       <tr id="usb-mic">
         <th scope="row"><span class="j">A USB microphone on the Mac</span><span class="w"><b>Why</b> Dark wake turns the sound system off. The lock does not.</span></th>
@@ -227,7 +227,7 @@
   <ul class="needs">
     <li><h3>Unlock the Mac</h3><p>For a build through Xcode’s Apple ID, for anything that asks for a password or permission, for Apple’s UI test tool on a Mac app, and for a Mac app that must be in front.</p></li>
     <li><h3>Open the lid</h3><p>Only for the built-in microphone. Whether it then hears while the Mac is locked is untried.</p></li>
-    <li><h3>Wake the Mac fully</h3><p>For any microphone. No person is needed: <code>caffeinate -u -t 9</code> did it from a script while the Mac stayed locked. Keep it out of full sleep for everything else.</p></li>
+    <li><h3>Wake the Mac fully</h3><p>For any microphone. No person is needed: <code>caffeinate -u -t 9</code> did it from a script while the Mac stayed locked. With the lid closed, that wake may last only about 10 seconds before the Mac goes dark again. Keep it out of full sleep for everything else.</p></li>
     <li><h3>Log in after a restart</h3><p>Expected for everything when FileVault is on. Untried.</p></li>
   </ul>
 
@@ -240,7 +240,7 @@ ioreg -r -k AppleClamshellState -d1 | grep AppleClamshellState
 <i># Dark wake: lists CPU and Network, without Graphics and Audio</i>
 pmset -g systemstate</pre>
 </main>
-<footer>Written December 31, 2026. A line changes only when a new try or a document from Apple proves it.</footer>
+<footer>Written December 31, 2026, updated January 1, 2027. A line changes only when a new try or a document from Apple proves it.</footer>
 <script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" data-repo="idvorkin-ai-tools/idvorkin-ai-tools.github.io" defer></script>
 <script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
 </body>
